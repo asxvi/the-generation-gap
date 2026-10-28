@@ -6,3 +6,4 @@ data/*
 train_none.csv
 *.db
 *.wal
+report*.md
