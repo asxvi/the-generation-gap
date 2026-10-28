@@ -1,5 +1,6 @@
 *.DS_Store
 *proposal*.pdf
+.venv/
 
 # raw data
 train_none.csv

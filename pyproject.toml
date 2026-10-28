@@ -7,7 +7,9 @@ authors = [
     { name = "asxvi", email = "ast23307@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "duckdb>=2.0.0",
+]
 
 [project.scripts]
 thegenerationgap = "thegenerationgap:main"
