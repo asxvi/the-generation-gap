@@ -1,2 +1,7 @@
 *.DS_Store
 *proposal*.pdf
+
+# raw data
+train_none.csv
+*.db
+*.wal
