@@ -1,8 +1,8 @@
 *.DS_Store
-*proposal*.pdf
 .venv/
 
 # raw data
+data/*
 train_none.csv
 *.db
 *.wal
