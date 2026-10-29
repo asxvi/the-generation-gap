@@ -22,12 +22,17 @@ with base as (
 select
   id, source_id, model, domain,
   coalesce(map_extract(map {ERA}, model)[1], 'human') as era,
-  (model <> 'human')::int as label,
+  (model <> 'human')::int as is_ai,
   array_to_string(words[1:300], ' ') as text,
   least(len(words), 300) as n_words
 from base
 where len(words) >= 50
 """
+
+
+def connect(db=DB_PATH, read_only=False):
+  ''' get duckdb connection'''
+  return duckdb.connect(db, read_only=read_only)
 
 
 def build_db():
@@ -44,6 +49,17 @@ def load(db=DB_PATH):
   ''' creates and loads our dataset based on QUERY global from ingest.py '''
   with duckdb.connect(db, read_only=True) as con:
       return con.sql(QUERY).df()
+
+
+def get(tablename, db=DB_PATH):
+  with duckdb.connect(db, read_only=True) as con:
+    return con.sql(f"SELECT * FROM {tablename}").df() 
+
+
+def df_to_table(df, tablename, db=DB_PATH):
+  '''convert in memory df into duckdb table with inside of db'''
+  with duckdb.connect(db) as con:
+    con.sql(f"CREATE TABLE IF NOT EXISTS {tablename} AS SELECT * FROM df")
 
 
 if __name__ == "__main__":
