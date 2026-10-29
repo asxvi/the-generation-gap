@@ -10,9 +10,15 @@ CSV_URL = "https://dataset.raid-bench.xyz/train_none.csv"
 
 ERA = {"gpt2": "2019", "gpt3": "2020", "chatgpt": "2022", "gpt4": "2023"}
 
+
+# number of words for the corpus can be a give away when trainig the model as showed thru deciesion tree and linreg.
+# we must select a valid bound of words that does not lead to this leakage 
+MIN_WORDS = 100
+MAX_WORDS = MIN_WORDS #150
+
 QUERY = f"""
 with base as (
-  select *, regexp_split_to_array(trim(generation), '\\s+') as words
+  select *, list_filter(regexp_split_to_array(generation, '\\s+'), lambda x: x <> '') as words
   from raid
   where model = 'human'
      or (model in ('gpt2', 'gpt3', 'chatgpt', 'gpt4')
@@ -23,10 +29,10 @@ select
   id, source_id, model, domain,
   coalesce(map_extract(map {ERA}, model)[1], 'human') as era,
   (model <> 'human')::int as is_ai,
-  array_to_string(words[1:300], ' ') as text,
-  least(len(words), 300) as n_words
+  array_to_string(words[1:{MAX_WORDS}], ' ') as text,
+  least(len(words), {MAX_WORDS}) as n_words
 from base
-where len(words) >= 50
+where len(words) >= {MIN_WORDS}
 """
 
 
@@ -56,10 +62,12 @@ def get(tablename, db=DB_PATH):
     return con.sql(f"SELECT * FROM {tablename}").df() 
 
 
-def df_to_table(df, tablename, db=DB_PATH):
+def df_to_table(df, tablename, db=DB_PATH, drop=False):
   '''convert in memory df into duckdb table with inside of db'''
   with duckdb.connect(db) as con:
-    con.sql(f"CREATE TABLE IF NOT EXISTS {tablename} AS SELECT * FROM df")
+    if drop:
+      con.sql(f"DROP TABLE IF EXISTS {tablename};")  
+    con.sql(f"CREATE TABLE IF NOT EXISTS {tablename} AS SELECT * FROM df;")
 
 
 if __name__ == "__main__":
