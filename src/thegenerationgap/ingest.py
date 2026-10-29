@@ -39,7 +39,12 @@ def build_db():
   with duckdb.connect(str(DB_PATH)) as con:
     con.sql(f"create or replace table raid as select * from read_csv('{CSV_PATH}')")
 
+
 def load(db=DB_PATH):
   ''' creates and loads our dataset based on QUERY global from ingest.py '''
   with duckdb.connect(db, read_only=True) as con:
       return con.sql(QUERY).df()
+
+
+if __name__ == "__main__":
+    build_db()
