@@ -1,2 +1,5 @@
+from thegenerationgap import ingest
+
 def main() -> None:
-    print("Hello from thegenerationgap!")
+    data = ingest.load()
+    print(data)
