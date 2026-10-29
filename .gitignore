@@ -1,8 +1,10 @@
 *.DS_Store
 .venv/
+__pycache__
 
 # raw data
 data/*
 train_none.csv
 *.db
 *.wal
+report*.md
