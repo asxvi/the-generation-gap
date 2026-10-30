@@ -4,6 +4,12 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.naive_bayes import MultinomialNB, ComplementNB
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report
+
+
+DETECTORS = {"nb": MultinomialNB(), "lr": LogisticRegression(max_iter=1000)}
+
 
 def is_ai_model1(df) -> bool:
     '''
@@ -44,19 +50,21 @@ def build_tfidf_features(train_df:pd.DataFrame, test_df:pd.DataFrame):
     return Xtr, Xte
 
 
-def driver(df:pd.DataFrame):
-    """
-        primary driver of program. Builds datasets, converts text to TF/IDF, runs sweep on models and plots
-    """
-    train, test = build_data_split(df)
-    
-    models = ingest.ERA.keys()
-    # sweep through models 
-    for m1 in models:
-        for m2 in models:
-            # convert text(x) to TF/IDF
+def driver(train, test, name, clf):
+    """ 4x4 era sweep for one detector. Returns one row per (train_era, test_era) """
+    scores = []
+    for m1 in ingest.ERA:
+        for m2 in ingest.ERA:
             xtr, ytr, xte, yte = build_datasets(train, test, m1, m2)
             Xtr, Xte = build_tfidf_features(xtr, xte)
 
-            clf = MultinomialNB()
-            clf.fit()
+            clf.fit(Xtr, ytr)
+            acc = accuracy_score(yte, clf.predict(Xte))
+            scores.append({"detector": name, "train_era": m1, "test_era": m2, "acc": acc})
+    return pd.DataFrame(scores)
+            
+            
+def run(df:pd.DataFrame):
+    """ Run driver (4x4 sweep) on every detector """
+    train, test = build_data_split(df)
+    return pd.concat([driver(train, test, name, clf) for name, clf in DETECTORS.items()])

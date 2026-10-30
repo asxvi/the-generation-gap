@@ -4,7 +4,8 @@ def main() -> None:
     df = ingest.load()
     # ingest.df_to_table(df, 'raid_gpt_debug', drop=True)     # debugging table 
 
-    model.driver(df)
+    results = model.run(df)
+    print(results)
 
 
 
