@@ -1,9 +1,9 @@
+from thegenerationgap import ingest
+
 import pandas as pd
-
-
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import GroupShuffleSplit
-
+from sklearn.naive_bayes import MultinomialNB, ComplementNB
 
 def is_ai_model1(df) -> bool:
     '''
@@ -36,6 +36,27 @@ def build_datasets(train:pd.DataFrame, test:pd.DataFrame, train_era:str, test_er
     return tr['text'], tr['is_ai'], te['text'], te['is_ai']
 
 
+def build_tfidf_features(train_df:pd.DataFrame, test_df:pd.DataFrame):
+    """ convert 1 or 2 df's from text -> TF/IDF sparse feature matrix of shape (n_samples, n_features) """
+    vectorizer = TfidfVectorizer()
+    Xtr = vectorizer.fit_transform(train_df)
+    Xte = vectorizer.transform(test_df)         # reuse vocabulary from train
+    return Xtr, Xte
 
-train, test = build_data_split()
-xt, yt, xte, yte = build_datasets(train, test, 'gpt3', 'gpt4')
+
+def driver(df:pd.DataFrame):
+    """
+        primary driver of program. Builds datasets, converts text to TF/IDF, runs sweep on models and plots
+    """
+    train, test = build_data_split(df)
+    
+    models = ingest.ERA.keys()
+    # sweep through models 
+    for m1 in models:
+        for m2 in models:
+            # convert text(x) to TF/IDF
+            xtr, ytr, xte, yte = build_datasets(train, test, m1, m2)
+            Xtr, Xte = build_tfidf_features(xtr, xte)
+
+            clf = MultinomialNB()
+            clf.fit()
