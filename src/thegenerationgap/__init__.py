@@ -6,6 +6,3 @@ def main() -> None:
 
     results = model.run(df)
     print(results)
-
-
-
