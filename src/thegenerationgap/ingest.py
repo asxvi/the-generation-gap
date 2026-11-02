@@ -10,24 +10,39 @@ CSV_URL = "https://dataset.raid-bench.xyz/train_none.csv"
 
 ERA = {"gpt2": "2019", "gpt3": "2020", "chatgpt": "2022", "gpt4": "2023"}
 
+
+# number of words for the corpus can be a give away when trainig the model as showed thru deciesion tree and linreg.
+# we must select a valid bound of words that does not lead to this leakage 
+# texts shorter than N_WORDS are dropped, longer ones are cut, so every text is exactly N_WORDS
+N_WORDS = 100
+
+# filter on only GPT and human models where source_id is present in all of them, so we have the same prompts
+# then store only N_WORDS from the corpus to use as our text
 QUERY = f"""
 with base as (
-  select *, regexp_split_to_array(trim(generation), '\\s+') as words
+  select *, list_filter(regexp_split_to_array(generation, '\\s+'), lambda x: x <> '') as words 
   from raid
-  where model = 'human'
-     or (model in ('gpt2', 'gpt3', 'chatgpt', 'gpt4')
-         and decoding = 'sampling' and repetition_penalty = false)
+  where 
+    model = 'human'
+    or (model in ('gpt2', 'gpt3', 'chatgpt', 'gpt4')
+    and decoding = 'sampling' and repetition_penalty = false)
   qualify count(*) over (partition by generation) = 1
 )
 select
   id, source_id, model, domain,
   coalesce(map_extract(map {ERA}, model)[1], 'human') as era,
-  (model <> 'human')::int as label,
-  array_to_string(words[1:300], ' ') as text,
-  least(len(words), 300) as n_words
+  (model <> 'human')::int as is_ai,
+  array_to_string(words[1:{N_WORDS}], ' ') as text,
+  least(len(words), {N_WORDS}) as n_words
 from base
-where len(words) >= 50
+where len(words) >= {N_WORDS}
+qualify count(*) over (partition by source_id) = 5
 """
+
+
+def connect(db=DB_PATH, read_only=False):
+  ''' get duckdb connection'''
+  return duckdb.connect(db, read_only=read_only)
 
 
 def build_db():
@@ -44,6 +59,19 @@ def load(db=DB_PATH):
   ''' creates and loads our dataset based on QUERY global from ingest.py '''
   with duckdb.connect(db, read_only=True) as con:
       return con.sql(QUERY).df()
+
+
+def get(tablename, db=DB_PATH):
+  with duckdb.connect(db, read_only=True) as con:
+    return con.sql(f"SELECT * FROM {tablename}").df() 
+
+
+def df_to_table(df, tablename, db=DB_PATH, drop=False):
+  '''convert in memory df into duckdb table with inside of db'''
+  with duckdb.connect(db) as con:
+    if drop:
+      con.sql(f"DROP TABLE IF EXISTS {tablename};")  
+    con.sql(f"CREATE TABLE IF NOT EXISTS {tablename} AS SELECT * FROM df;")
 
 
 if __name__ == "__main__":

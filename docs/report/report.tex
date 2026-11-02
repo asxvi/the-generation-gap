@@ -1,0 +1,146 @@
+\documentclass[sigconf]{acmart}
+
+%% Course report, not an ACM publication, so strip the rights block, ACM reference format, and conference header
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+%% Red placeholder for numbers and claims that wait on results
+\newcommand{\tbd}[1]{\textcolor{red}{#1}}
+
+\begin{document}
+
+\title{The Generation Gap}
+\subtitle{A Comparative Study of Classifier Robustness Over Time}
+
+\author{Alex Stanson}
+\affiliation{%
+  \institution{University of Illinois Chicago}
+  \city{Chicago}
+  \state{IL}
+  \country{USA}
+}
+\email{astan27@uic.edu}
+
+\begin{abstract}
+Detectors for AI generated text are usually trained and evaluated on a single snapshot of
+language models, yet new generators are released every year. This study asks whether a
+detector trained on text from one model generation still works on text from a newer or older
+one. Using the RAID benchmark, human written text is paired with GPT-2 (2019), GPT-3 (2020),
+ChatGPT (2022), and GPT-4 (2023) generations produced from the same prompts, and a current era
+is added by prompting a recent OpenAI model with those same prompts. Every document is cut to
+exactly the same length so that length cannot act as a shortcut, and train and test sets are split
+by source prompt to prevent topic leakage. Naive Bayes, logistic regression, and a multilayer
+perceptron are trained on TF-IDF features from one era and tested on every era, which yields a
+train era by test era accuracy grid for each classifier. In era accuracy reaches \tbd{XX}
+percent, while accuracy on unseen eras falls as low as \tbd{XX} percent. Detectors trained on
+older models transfer \tbd{poorly / well} to newer ones, and \tbd{CLASSIFIER} degrades the
+least. These results suggest that detectors must be retrained as generators evolve, and that
+single snapshot evaluations overstate how robust a detector is in practice.
+\end{abstract}
+
+% \begin{CCSXML}
+% <ccs2012>
+%  <concept>
+%   <concept_id>10010147.10010178.10010179</concept_id>
+%   <concept_desc>Computing methodologies~Natural language processing</concept_desc>
+%   <concept_significance>500</concept_significance>
+%  </concept>
+%  <concept>
+%   <concept_id>10010147.10010257.10010258.10010259.10010263</concept_id>
+%   <concept_desc>Computing methodologies~Supervised learning by classification</concept_desc>
+%   <concept_significance>300</concept_significance>
+%  </concept>
+% </ccs2012>
+% \end{CCSXML}
+
+\ccsdesc[500]{Computing methodologies~Natural language processing}
+\ccsdesc[300]{Computing methodologies~Supervised learning by classification}
+
+\keywords{AI generated text detection, distribution shift, text classification, TF-IDF,
+  Naive Bayes, logistic regression, multilayer perceptron, RAID}
+
+\maketitle
+
+%% Intermediate report, 3 to 5 pages, aiming for about 3 (about 1,900 words, 1 table, 1 figure).
+%% Required: introduction and problem description, data, what is done so far, what remains
+
+\section{Introduction}
+\label{sec:intro}
+As generative AI models improve, the share of AI generated text in education, journalism,
+and online forums has grown quickly. Using AI to help with writing is not wrong in itself,
+but that text is often presented without any disclosure, and in many settings the reader
+needs to know where it came from. A teacher grading an essay, an editor checking a source,
+and a moderator filtering spam all depend on knowing whether a person wrote what they are
+reading. Because of this, automatic detection of AI generated text has become an active
+research area and a commercial product.
+
+However, a gap exists between detectors and the language models that produce the text,
+which we call generators. New generators are released every year, while a detector is
+usually trained and evaluated on text from whichever generators were available when it was
+built. A detector can therefore be out of date as soon as it is deployed, and it is unclear
+how well it handles text from a generator it has never seen.
+
+In this paper, we measure how well AI text detectors transfer across generator eras. Using
+text from GPT-2 (2019), GPT-3 (2020), ChatGPT (2022), GPT-4 (2023), and a current OpenAI
+\tbd{model}, we train three classifiers (Naive Bayes, logistic regression, and a multilayer
+perceptron) on one era and test each one on every era. Our contributions are:
+\begin{itemize}
+  \item a train era by test era accuracy grid for each classifier, built from RAID
+        \cite{dugan2024raid} with prompts held fixed across eras,
+  \item a comparison of forward transfer (old to new) and backward transfer (new to old),
+  \item a comparison of which classifier holds up best on unseen eras, and
+  \item an analysis of the words that give away each era.
+\end{itemize}
+We find that \tbd{one sentence result preview}.
+
+\section{Related Work}
+\label{sec:related}
+Detecting machine generated text has been approached in several ways. Statistical methods
+score text with a language model, for example GLTR, which highlights how often each token
+falls among the top predictions of the model \cite{gehrmann2019gltr}, and DetectGPT, which
+tests whether a passage sits near a local maximum of model log probability
+\cite{mitchell2023detectgpt}. Watermarking instead changes generation so that the output
+carries a hidden statistical signal \cite{kirchenbauer2023watermark}, but it only works when
+the generator cooperates. Supervised classifiers, from TF-IDF with linear models to fine
+tuned transformers, learn the distinction directly from labeled examples
+\cite{allam2025textclassification}. Humans are not a reliable fallback, since annotators
+often fail to spot where human text turns into generated text \cite{dugan2023realorfake}.
+RAID \cite{dugan2024raid} evaluated 12 detectors on over 6 million generations and found
+that they are easily fooled by unseen generators, different decoding strategies, and
+adversarial attacks. This study builds on RAID but isolates a single factor, the generator
+era, by holding prompts fixed and measuring how simple classifiers transfer from one
+generation of models to another.
+
+\section{Data}
+\label{sec:data}
+%% about 500 words, 1 table (era, model, release year, document count)
+%% RAID, paired human text with the same prompts across models
+%% filtering: sampling decoding without repetition penalty, duplicates dropped,
+%% every text cut to exactly 100 words, source_ids present in all five models
+%% split grouped by source_id, why a row split leaks topics
+
+\section{Progress So Far}
+\label{sec:progress}
+%% about 700 words
+
+\subsection{Methods}
+%% TF-IDF formula, Naive Bayes and logistic regression in a few lines each
+%% \cite{allam2025textclassification}
+%% protocol: train on human vs one era, test on human vs every era, accuracy
+
+\subsection{Preliminary Results}
+%% 4x4 grid for NB and LR, as a table or heatmap figure
+%% in era accuracy, forward vs backward transfer, first observations
+
+\section{Remaining Work}
+\label{sec:remaining}
+%% about 250 words
+%% generate the current era with the OpenAI API, MLP classifier, hyperparameter tuning,
+%% per domain breakdown, feature importance, error analysis, final report and presentation
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

@@ -1,5 +1,8 @@
-from thegenerationgap import ingest
+from thegenerationgap import ingest, model
 
 def main() -> None:
-    data = ingest.load()
-    print(data)
+    df = ingest.load()
+    # ingest.df_to_table(df, 'raid_gpt_debug', drop=True)     # debugging table 
+
+    results = model.run(df)
+    print(results)
