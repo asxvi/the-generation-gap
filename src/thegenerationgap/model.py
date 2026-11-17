@@ -31,7 +31,7 @@ def score(vectorizer, clf, xte, yte) -> dict:
     return {"acc": accuracy_score(yte, pred)}
 
 
-def driver(train, test, name, clf):
+def sweep(train, test, name, clf):
     """ era sweep for one detector, one fit per train era. Returns one row per (train_era, test_era) """
     scores = []
     for m1 in ingest.ERA:
@@ -44,10 +44,10 @@ def driver(train, test, name, clf):
     return pd.DataFrame(scores)
             
             
-def run(df:pd.DataFrame):
-    """ Run driver (4x4 sweep) on every detector """
+def run_sweep(df:pd.DataFrame):
+    """ split df, then sweep every detector """
     train, test = build_data_split(df)
-    return pd.concat([driver(train, test, name, clf) for name, clf in DETECTORS.items()])
+    return pd.concat([sweep(train, test, name, clf) for name, clf in DETECTORS.items()])
 
 
 CHAT = {"chatgpt", "gpt4"}
@@ -63,7 +63,7 @@ def transfer_type(train_era, test_era):
     return "across paradigm"
 
 
-def learning_curve(df:pd.DataFrame, name, clf, fracs=(0.1, 0.25, 0.5, 1.0), seed=0):
+def run_learning_curve(df:pd.DataFrame, name, clf, fracs=(0.1, 0.25, 0.5, 1.0), seed=0):
     """ rerun the era sweep on growing fractions of the training prompts, test set fixed.
         subsamples by source_id so no prompt crosses train and test """
     train, test = build_data_split(df, seed=seed)
@@ -71,7 +71,7 @@ def learning_curve(df:pd.DataFrame, name, clf, fracs=(0.1, 0.25, 0.5, 1.0), seed
     curves = []
     for frac in fracs:
         sub = train[train["source_id"].isin(ids[:int(frac * len(ids))])]
-        res = driver(sub, test, name, clf)
+        res = sweep(sub, test, name, clf)
         res["n_prompts"] = sub["source_id"].nunique()
         curves.append(res)
     out = pd.concat(curves)
