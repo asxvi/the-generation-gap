@@ -19,9 +19,9 @@ def build_data_split(df:pd.DataFrame, test_size=0.2, seed=0):
     return train, test
 
 
-def pair(df:pd.DataFrame, era:str):
-    """ human vs one era. Returns text and is_ai """
-    d = df[df['model'].isin(['human', era])]
+def human_vs(df:pd.DataFrame, gen:str):
+    """ human vs one generator. Returns text and is_ai """
+    d = df[df['model'].isin(['human', gen])]
     return d['text'], d['is_ai']
 
 
@@ -32,15 +32,15 @@ def score(vectorizer, clf, xte, yte) -> dict:
 
 
 def sweep(train, test, name, clf):
-    """ era sweep for one detector, one fit per train era. Returns one row per (train_era, test_era) """
+    """ generator sweep for one detector, one fit per train generator. Returns one row per (train_gen, test_gen) """
     scores = []
-    for m1 in ingest.ERA:
-        xtr, ytr = pair(train, m1)
+    for g1 in ingest.GENERATORS:
+        xtr, ytr = human_vs(train, g1)
         vectorizer = TfidfVectorizer()
         clf.fit(vectorizer.fit_transform(xtr), ytr)
-        for m2 in ingest.ERA:
-            scores.append({"detector": name, "train_era": m1, "test_era": m2,
-                           **score(vectorizer, clf, *pair(test, m2))})
+        for g2 in ingest.GENERATORS:
+            scores.append({"detector": name, "train_gen": g1, "test_gen": g2,
+                           **score(vectorizer, clf, *human_vs(test, g2))})
     return pd.DataFrame(scores)
             
             
@@ -52,19 +52,19 @@ def run_sweep(df:pd.DataFrame):
 
 CHAT = {"chatgpt", "gpt4"}
 
-def transfer_type(train_era, test_era):
+def transfer_type(train_gen, test_gen):
     """ label one grid cell by the kind of transfer it measures """
-    if train_era == test_era:
-        return "in era"
-    if train_era in CHAT and test_era in CHAT:
+    if train_gen == test_gen:
+        return "same generator"
+    if train_gen in CHAT and test_gen in CHAT:
         return "within chat"
-    if train_era not in CHAT and test_era not in CHAT:
+    if train_gen not in CHAT and test_gen not in CHAT:
         return "within completion"
     return "across paradigm"
 
 
 def run_learning_curve(df:pd.DataFrame, name, clf, fracs=(0.1, 0.25, 0.5, 1.0), seed=0):
-    """ rerun the era sweep on growing fractions of the training prompts, test set fixed.
+    """ rerun the generator sweep on growing fractions of the training prompts, test set fixed.
         subsamples by source_id so no prompt crosses train and test """
     train, test = build_data_split(df, seed=seed)
     ids = train["source_id"].drop_duplicates().sample(frac=1, random_state=seed)
@@ -75,5 +75,5 @@ def run_learning_curve(df:pd.DataFrame, name, clf, fracs=(0.1, 0.25, 0.5, 1.0), 
         res["n_prompts"] = sub["source_id"].nunique()
         curves.append(res)
     out = pd.concat(curves)
-    out["transfer"] = [transfer_type(a, b) for a, b in zip(out["train_era"], out["test_era"])]
+    out["transfer"] = [transfer_type(a, b) for a, b in zip(out["train_gen"], out["test_gen"])]
     return out

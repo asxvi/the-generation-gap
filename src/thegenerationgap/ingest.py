@@ -8,7 +8,7 @@ DB_PATH = DATA_DIR / "raid.db"
 CSV_PATH = DATA_DIR / "train_none.csv"
 CSV_URL = "https://dataset.raid-bench.xyz/train_none.csv"
 
-ERA = {"gpt2": "2019", "gpt3": "2022", "chatgpt": "2022", "gpt4": "2023"}   # RAID gpt3 is text-davinci-002
+GENERATORS = {"gpt2": "2019", "gpt3": "2022", "chatgpt": "2022", "gpt4": "2023"}   # RAID gpt3 is text-davinci-002
 
 
 # number of words for the corpus can be a give away when trainig the model as showed thru deciesion tree and linreg.
@@ -30,7 +30,7 @@ with base as (
 )
 select
   id, source_id, model, domain,
-  coalesce(map_extract(map {ERA}, model)[1], 'human') as era,
+  coalesce(map_extract(map {GENERATORS}, model)[1], 'human') as year,
   (model <> 'human')::int as is_ai,
   array_to_string(words[1:{N_WORDS}], ' ') as text,
   least(len(words), {N_WORDS}) as n_words

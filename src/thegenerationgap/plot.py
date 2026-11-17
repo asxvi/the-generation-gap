@@ -2,17 +2,17 @@ import matplotlib.pyplot as plt
 
 
 def plot_grids(results, path="docs/report/era_grid.pdf"):
-    """ one train era x test era accuracy heatmap per detector, side by side """
-    rows, cols = results["train_era"].unique(), results["test_era"].unique()
+    """ one train generator x test generator accuracy heatmap per detector, side by side """
+    rows, cols = results["train_gen"].unique(), results["test_gen"].unique()
     dets = results["detector"].unique()
     fig, axes = plt.subplots(1, len(dets), figsize=(3.5 * len(dets), 3),
                              squeeze=False, constrained_layout=True)
     for ax, det in zip(axes[0], dets):
         grid = (results[results["detector"] == det]
-                .pivot(index="train_era", columns="test_era", values="acc")
+                .pivot(index="train_gen", columns="test_gen", values="acc")
                 .loc[rows, cols])
         im = ax.imshow(grid, cmap="Blues", vmin=0.5, vmax=1.0)   # 0.5 = chance
-        ax.set(title=det.upper(), xlabel="Test era", ylabel="Train era",
+        ax.set(title=det.upper(), xlabel="Test generator", ylabel="Train generator",
                xticks=range(len(cols)), xticklabels=cols,
                yticks=range(len(rows)), yticklabels=rows)
         for i in range(len(rows)):
@@ -28,7 +28,7 @@ def plot_learning_curve(curve, path="docs/report/learning_curve.pdf"):
     """ mean accuracy per transfer type vs number of training prompts, one line each """
     means = curve.groupby(["transfer", "n_prompts"])["acc"].mean().unstack(0)
     fig, ax = plt.subplots(figsize=(3.3, 2.4), constrained_layout=True)
-    for name in ["in era", "within chat", "within completion", "across paradigm"]:
+    for name in ["same generator", "within chat", "within completion", "across paradigm"]:
         ax.plot(means.index, means[name], marker="o", lw=2, ms=4)
         ax.annotate(name, (means.index[-1], means[name].iloc[-1]), xytext=(5, 0),
                     textcoords="offset points", va="center", fontsize=7, annotation_clip=False)
