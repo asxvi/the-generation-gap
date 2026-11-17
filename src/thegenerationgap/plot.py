@@ -1,17 +1,21 @@
 import matplotlib.pyplot as plt
 
 
-def plot_grids(results, path="docs/report/era_grid.pdf"):
-    """ one train generator x test generator accuracy heatmap per detector, side by side """
+LABELS = {"acc": "Accuracy", "auroc": "AUROC", "recall_human": "Recall (human)", "recall_ai": "Recall (AI)"}
+
+
+def plot_grids(results, metric="acc", path=None):
+    """ one train generator x test generator heatmap of one metric per detector, side by side """
     rows, cols = results["train_gen"].unique(), results["test_gen"].unique()
     dets = results["detector"].unique()
     fig, axes = plt.subplots(1, len(dets), figsize=(3.5 * len(dets), 3),
                              squeeze=False, constrained_layout=True)
     for ax, det in zip(axes[0], dets):
         grid = (results[results["detector"] == det]
-                .pivot(index="train_gen", columns="test_gen", values="acc")
+                .pivot(index="train_gen", columns="test_gen", values=metric)
                 .loc[rows, cols])
-        im = ax.imshow(grid, cmap="Blues", vmin=0.5, vmax=1.0)   # 0.5 = chance
+        vmin = 0.0 if metric.startswith("recall") else 0.5   # 0.5 = chance for acc and auroc
+        im = ax.imshow(grid, cmap="Blues", vmin=vmin, vmax=1.0)
         ax.set(title=det.upper(), xlabel="Test generator", ylabel="Train generator",
                xticks=range(len(cols)), xticklabels=cols,
                yticks=range(len(rows)), yticklabels=rows)
@@ -20,8 +24,8 @@ def plot_grids(results, path="docs/report/era_grid.pdf"):
                 v = grid.iat[i, j]
                 ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=8,
                         color="white" if v > 0.8 else "black")
-    fig.colorbar(im, ax=axes, label="Accuracy", shrink=0.8)
-    fig.savefig(path)
+    fig.colorbar(im, ax=axes, label=LABELS[metric], shrink=0.8)
+    fig.savefig(path or f"docs/report/{metric}_grid.pdf")
 
 
 def plot_learning_curve(curve, path="docs/report/learning_curve.pdf"):
