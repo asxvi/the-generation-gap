@@ -18,7 +18,8 @@ N_WORDS = 100
 
 # filter on only GPT and human models where source_id is present in all of them, so we have the same prompts
 # then store only N_WORDS from the corpus to use as our text
-QUERY = f"""
+def query(n_words=N_WORDS):
+  return f"""
 with base as (
   select *, list_filter(regexp_split_to_array(generation, '\\s+'), lambda x: x <> '') as words 
   from raid
@@ -32,10 +33,10 @@ select
   id, source_id, model, domain,
   coalesce(map_extract(map {GENERATORS}, model)[1], 'human') as year,
   (model <> 'human')::int as is_ai,
-  array_to_string(words[1:{N_WORDS}], ' ') as text,
-  least(len(words), {N_WORDS}) as n_words
+  array_to_string(words[1:{n_words}], ' ') as text,
+  least(len(words), {n_words}) as n_words
 from base
-where len(words) >= {N_WORDS}
+where len(words) >= {n_words}
 qualify count(*) over (partition by source_id) = 5
 """
 
@@ -55,10 +56,10 @@ def build_db():
     con.sql(f"create or replace table raid as select * from read_csv('{CSV_PATH}')")
 
 
-def load(db=DB_PATH):
-  ''' creates and loads our dataset based on QUERY global from ingest.py '''
+def load(db=DB_PATH, n_words=N_WORDS):
+  ''' creates and loads our dataset, every text cut to exactly n_words '''
   with duckdb.connect(db, read_only=True) as con:
-      return con.sql(QUERY).df()
+      return con.sql(query(n_words)).df()
 
 
 def get(tablename, db=DB_PATH):
