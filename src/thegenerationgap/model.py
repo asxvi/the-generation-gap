@@ -1,11 +1,12 @@
 from thegenerationgap import ingest
 
+import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, recall_score, roc_auc_score
 
 
 DETECTORS = {"nb": MultinomialNB(), "lr": LogisticRegression(max_iter=1000)}
@@ -20,22 +21,43 @@ def build_data_split(df:pd.DataFrame, test_size=0.2, seed=0):
 
 
 def human_vs(df:pd.DataFrame, gen:str):
-    """ human vs one generator. Returns text and is_ai """
+    """ human vs one generator. Returns text, is_ai, source_id """
     d = df[df['model'].isin(['human', gen])]
-    return d['text'], d['is_ai']
+    return d['text'], d['is_ai'], d['source_id']
 
 
-def score(vectorizer, clf, xte, yte) -> dict:
+def bootstrap(y, pred, prob, groups, n=1000, seed=0):
+    """ 95% intervals for acc and auroc, resampling whole source_ids with replacement """
+    y, pred, prob = np.asarray(y), np.asarray(pred), np.asarray(prob)
+    _, g = np.unique(groups, return_inverse=True)
+    k = g.max() + 1
+    correct = pred == y
+    rng = np.random.default_rng(seed)
+    accs, aucs = [], []
+    for _ in range(n):
+        w = np.bincount(rng.integers(0, k, k), minlength=k)[g]   # times each row's prompt was drawn
+        accs.append(np.average(correct, weights=w))
+        aucs.append(roc_auc_score(y, prob, sample_weight=w))
+    (acc_lo, acc_hi), (auc_lo, auc_hi) = np.percentile(accs, [2.5, 97.5]), np.percentile(aucs, [2.5, 97.5])
+    return {"acc_lo": acc_lo, "acc_hi": acc_hi, "auroc_lo": auc_lo, "auroc_hi": auc_hi}
+
+
+def score(vectorizer, clf, xte, yte, groups) -> dict:
     """ metrics for one fitted detector on one test set """
-    pred = clf.predict(vectorizer.transform(xte))   # reuse vocabulary from train
-    return {"acc": accuracy_score(yte, pred)}
+    Xte = vectorizer.transform(xte)   # reuse vocabulary from train
+    pred, prob = clf.predict(Xte), clf.predict_proba(Xte)[:, 1]
+    return {"acc": accuracy_score(yte, pred),
+            "auroc": roc_auc_score(yte, prob),
+            "recall_human": recall_score(yte, pred, pos_label=0),
+            "recall_ai": recall_score(yte, pred, pos_label=1),
+            **bootstrap(yte, pred, prob, groups)}
 
 
 def sweep(train, test, name, clf):
     """ generator sweep for one detector, one fit per train generator. Returns one row per (train_gen, test_gen) """
     scores = []
     for g1 in ingest.GENERATORS:
-        xtr, ytr = human_vs(train, g1)
+        xtr, ytr, _ = human_vs(train, g1)
         vectorizer = TfidfVectorizer()
         clf.fit(vectorizer.fit_transform(xtr), ytr)
         for g2 in ingest.GENERATORS:
