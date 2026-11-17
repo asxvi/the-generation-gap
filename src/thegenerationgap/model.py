@@ -3,27 +3,12 @@ from thegenerationgap import ingest
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import GroupShuffleSplit
-from sklearn.naive_bayes import MultinomialNB, ComplementNB
+from sklearn.naive_bayes import MultinomialNB
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, classification_report
+from sklearn.metrics import accuracy_score
 
 
 DETECTORS = {"nb": MultinomialNB(), "lr": LogisticRegression(max_iter=1000)}
-
-
-def is_ai_model1(df) -> bool:
-    '''
-        binary text classification
-        
-        preprocess and get data into df
-        call this function per model?
-        result in a percent (correct/total)
-        
-    '''
-    
-    # our model has to take in text and terutn T/F if is ai
-    
-    pass
 
 
 def build_data_split(df:pd.DataFrame, test_size=0.2, seed=0):
