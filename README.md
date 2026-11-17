@@ -13,3 +13,9 @@ uv run python -m thegenerationgap.ingest   # one time, downloads RAID (800 MB) a
 
 uv run thegenerationgap
 ```
+
+## Sources and References
+
+- [lessons learned](./docs/lessons-learned.md)
+- [papers](./docs/papers/)
+- [etc](./docs/sources.md)
