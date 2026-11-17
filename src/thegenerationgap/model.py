@@ -3,14 +3,16 @@ from thegenerationgap import ingest
 import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.model_selection import GroupShuffleSplit
+from sklearn.base import clone
+from sklearn.model_selection import GroupKFold, GroupShuffleSplit, GridSearchCV
+from sklearn.pipeline import Pipeline
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.linear_model import LogisticRegression
 from sklearn.neural_network import MLPClassifier
 from sklearn.metrics import accuracy_score, recall_score, roc_auc_score
 
 
-DETECTORS = {"nb": MultinomialNB(), "lr": LogisticRegression(max_iter=1000),
+DETECTORS = {"nb": MultinomialNB(alpha=0.3), "lr": LogisticRegression(C=10, max_iter=1000),   # tuned by tune()
              "mlp": MLPClassifier(hidden_layer_sizes=(100,), early_stopping=True, random_state=0)}
 
 
@@ -68,6 +70,26 @@ def sweep(train, test, name, clf):
     return pd.DataFrame(scores)
             
             
+GRIDS = {"nb": {"alpha": [0.01, 0.03, 0.1, 0.3, 1.0]},
+         "lr": {"C": [1, 3, 10, 30, 100]},
+         "mlp": {"hidden_layer_sizes": [(50,), (100,), (200,)]}}
+
+
+def tune(train:pd.DataFrame, folds=3):
+    """ cross validated AUROC for every GRIDS setting, per detector and train generator. Train split only """
+    rows = []
+    for name, grid in GRIDS.items():
+        for gen in ingest.GENERATORS:
+            x, y, groups = human_vs(train, gen)
+            pipe = Pipeline([("tfidf", TfidfVectorizer()), ("clf", clone(DETECTORS[name]))])   # tfidf refit per fold
+            search = GridSearchCV(pipe, {f"clf__{k}": v for k, v in grid.items()}, scoring="roc_auc",
+                                  cv=GroupKFold(folds), n_jobs=4)
+            search.fit(x, y, groups=groups)
+            for params, cv in zip(search.cv_results_["params"], search.cv_results_["mean_test_score"]):
+                rows.append({"detector": name, "train_gen": gen, "setting": str(list(params.values())[0]), "cv_auroc": cv})
+    return pd.DataFrame(rows)
+
+
 def run_sweep(df:pd.DataFrame):
     """ split df, then sweep every detector """
     train, test = build_data_split(df)

@@ -38,6 +38,7 @@ select
 from base
 where len(words) >= {n_words}
 qualify count(*) over (partition by source_id) = 5
+order by source_id, model   -- fixed row order, the MLP depends on it
 """
 
 
