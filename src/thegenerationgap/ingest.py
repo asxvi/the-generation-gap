@@ -8,7 +8,7 @@ DB_PATH = DATA_DIR / "raid.db"
 CSV_PATH = DATA_DIR / "train_none.csv"
 CSV_URL = "https://dataset.raid-bench.xyz/train_none.csv"
 
-ERA = {"gpt2": "2019", "gpt3": "2020", "chatgpt": "2022", "gpt4": "2023"}
+ERA = {"gpt2": "2019", "gpt3": "2022", "chatgpt": "2022", "gpt4": "2023"}   # RAID gpt3 is text-davinci-002
 
 
 # number of words for the corpus can be a give away when trainig the model as showed thru deciesion tree and linreg.

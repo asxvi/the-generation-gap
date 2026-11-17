@@ -68,3 +68,32 @@ def run(df:pd.DataFrame):
     """ Run driver (4x4 sweep) on every detector """
     train, test = build_data_split(df)
     return pd.concat([driver(train, test, name, clf) for name, clf in DETECTORS.items()])
+
+
+CHAT = {"chatgpt", "gpt4"}
+
+def transfer_type(train_era, test_era):
+    """ label one grid cell by the kind of transfer it measures """
+    if train_era == test_era:
+        return "in era"
+    if train_era in CHAT and test_era in CHAT:
+        return "within chat"
+    if train_era not in CHAT and test_era not in CHAT:
+        return "within completion"
+    return "across paradigm"
+
+
+def learning_curve(df:pd.DataFrame, name, clf, fracs=(0.1, 0.25, 0.5, 1.0), seed=0):
+    """ rerun the era sweep on growing fractions of the training prompts, test set fixed.
+        subsamples by source_id so no prompt crosses train and test """
+    train, test = build_data_split(df, seed=seed)
+    ids = train["source_id"].drop_duplicates().sample(frac=1, random_state=seed)
+    curves = []
+    for frac in fracs:
+        sub = train[train["source_id"].isin(ids[:int(frac * len(ids))])]
+        res = driver(sub, test, name, clf)
+        res["n_prompts"] = sub["source_id"].nunique()
+        curves.append(res)
+    out = pd.concat(curves)
+    out["transfer"] = [transfer_type(a, b) for a, b in zip(out["train_era"], out["test_era"])]
+    return out
