@@ -6,10 +6,12 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.linear_model import LogisticRegression
+from sklearn.neural_network import MLPClassifier
 from sklearn.metrics import accuracy_score, recall_score, roc_auc_score
 
 
-DETECTORS = {"nb": MultinomialNB(), "lr": LogisticRegression(max_iter=1000)}
+DETECTORS = {"nb": MultinomialNB(), "lr": LogisticRegression(max_iter=1000),
+             "mlp": MLPClassifier(hidden_layer_sizes=(100,), early_stopping=True, random_state=0)}
 
 
 def build_data_split(df:pd.DataFrame, test_size=0.2, seed=0):
