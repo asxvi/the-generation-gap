@@ -1,16 +1,15 @@
 # The Generation Gap
-Detecting AI Generated Text Across Model Generations:  A Comparative Study of Classifier Robustness Over Time 
 
-[Initial Proposal](./docs/proposal-cs412.pdf)
+Do AI text detectors trained on one GPT generator work on the others? This project trains Naive Bayes, logistic regression, and an MLP on TF-IDF features and tests each detector on every GPT generator.
 
-[RAID Data Source](https://github.com/liamdugan/raid)
-
----
+- [Initial proposal](./docs/proposal-cs412.pdf)
+- [RAID data source](https://github.com/liamdugan/raid)
 
 ## Getting Started
+
 ```sh
 uv sync
-uv run python -m thegenerationgap.ingest   # *ONETIME* downloads RAID (800 MB) and builds data/raid.db
+uv run python -m thegenerationgap.ingest   # one time, downloads RAID (800 MB) and builds data/raid.db
 
 uv run thegenerationgap
 ```
