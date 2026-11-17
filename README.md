@@ -2,7 +2,7 @@
 
 Do AI text detectors trained on one GPT generator work on the others? This project trains Naive Bayes, logistic regression, and an MLP on TF-IDF features and tests each detector on every GPT generator.
 
-- [Initial proposal](./docs/proposal-cs412.pdf)
+- [Initial proposal](./docs/project-proposal-412.pdf)
 - [RAID data source](https://github.com/liamdugan/raid)
 
 ## Getting Started
