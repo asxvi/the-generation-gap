@@ -1,7 +1,7 @@
 [project]
 name = "thegenerationgap"
 version = "0.1.0"
-description = "Detecting AI Generated Text Across Model Generations: A Comparative Study of Classifier Robustness Over Time"
+description = "Detecting AI generated text across GPT generators: a comparison of classifier transfer"
 readme = "README.md"
 authors = [
     { name = "asxvi", email = "ast23307@gmail.com" }
