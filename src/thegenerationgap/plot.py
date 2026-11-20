@@ -1,3 +1,4 @@
+import pandas as pd
 import matplotlib.pyplot as plt
 
 
@@ -41,5 +42,25 @@ def plot_learning_curve(curve, path="docs/report/learning_curve.pdf"):
     ax.set(xscale="log", ylim=(0.45, 1.0), xlabel="Training prompts", ylabel="Accuracy",
            xticks=means.index, xticklabels=[f"{n:,}" for n in means.index])
     ax.minorticks_off()
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.savefig(path)
+
+
+def plot_ablation(abl, path="docs/report/ablation.pdf"):
+    """ AUROC vs words removed, ChatGPT and GPT-4 cross cells vs their same generator cells, shared vs random words """
+    pair = {"chatgpt", "gpt4"}
+    d = abl[abl["train_gen"].isin(pair) & abl["test_gen"].isin(pair)].copy()
+    d["cells"] = (d["train_gen"] == d["test_gen"]).map({True: "same generator", False: "ChatGPT <-> GPT-4"})
+    none = d[d["removed"] == "none"]
+    d = pd.concat([d[d["removed"] != "none"], none.assign(removed="shared"), none.assign(removed="random")])
+    means = d.groupby(["cells", "removed", "k"])["auroc"].mean()
+    fig, ax = plt.subplots(figsize=(3.3, 2.4), constrained_layout=True)
+    for (cells, removed), s in means.groupby(level=[0, 1]):
+        s = s.droplevel([0, 1])
+        ax.plot(s.index + 1, s.values, marker="o", ms=3, lw=1.5,
+                ls="-" if removed == "shared" else "--", color="C0" if cells == "same generator" else "C1",
+                label=f"{cells}, {removed}")
+    ax.set(xscale="log", xlabel="Words removed + 1", ylabel="AUROC")
+    ax.legend(fontsize=6, frameon=False)
     ax.spines[["top", "right"]].set_visible(False)
     fig.savefig(path)
