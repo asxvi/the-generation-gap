@@ -1,4 +1,4 @@
-from thegenerationgap import ingest, model, plot
+from thegenerationgap import ingest, model, plot, features
 
 def main() -> None:
     df = ingest.load()
@@ -7,6 +7,10 @@ def main() -> None:
     for metric in ["acc", "auroc", "recall_ai"]:
         plot.plot_grids(grid, metric)
     model.misclassified(grid, df).to_csv("docs/report/misclassified.csv", index=False)
+
+    w = features.weights(model.build_data_split(df)[0])
+    features.top_words(w).to_csv("docs/report/top_words.csv", index=False)
+    features.overlap(w).to_csv("docs/report/word_overlap.csv")
 
     curve = model.run_learning_curve(df, "lr", model.DETECTORS["lr"])
     plot.plot_learning_curve(curve)
