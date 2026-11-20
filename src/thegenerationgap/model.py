@@ -54,6 +54,7 @@ def score(vectorizer, clf, xte, yte, groups) -> dict:
             "auroc": roc_auc_score(yte, prob),
             "recall_human": recall_score(yte, pred, pos_label=0),
             "recall_ai": recall_score(yte, pred, pos_label=1),
+            "wrong": pd.Series(prob, index=xte.index)[pred != yte],   # probability of AI for misclassified rows
             **bootstrap(yte, pred, prob, groups)}
 
 
@@ -88,6 +89,18 @@ def tune(train:pd.DataFrame, folds=3):
             for params, cv in zip(search.cv_results_["params"], search.cv_results_["mean_test_score"]):
                 rows.append({"detector": name, "train_gen": gen, "setting": str(list(params.values())[0]), "cv_auroc": cv})
     return pd.DataFrame(rows)
+
+
+def misclassified(grid:pd.DataFrame, df:pd.DataFrame, n=3):
+    """ the n most confident errors per grid cell and class, joined with their test rows """
+    _, test = build_data_split(df)
+    cells = []
+    for _, cell in grid.iterrows():
+        w = test.loc[cell["wrong"].index, ["source_id", "domain", "model", "is_ai", "text"]]
+        w = w.assign(detector=cell["detector"], train_gen=cell["train_gen"], test_gen=cell["test_gen"], prob=cell["wrong"])
+        w = w.iloc[(w["prob"] - 0.5).abs().argsort()[::-1]]   # most confident mistakes first
+        cells.append(w.groupby("is_ai").head(n))
+    return pd.concat(cells)
 
 
 def run_sweep(df:pd.DataFrame):
