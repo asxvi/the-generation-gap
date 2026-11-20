@@ -21,7 +21,7 @@ N_WORDS = 100
 def query(n_words=N_WORDS):
   return f"""
 with base as (
-  select *, list_filter(regexp_split_to_array(generation, '\\s+'), lambda x: x <> '') as words 
+  select *, list_filter(regexp_split_to_array(regexp_replace(generation, '<[^>]+>', ' ', 'g'), '\\s+'), lambda x: x <> '') as words   -- drop html tags, only human imdb reviews have them 
   from raid
   where 
     model = 'human'
