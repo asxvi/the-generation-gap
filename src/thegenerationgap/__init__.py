@@ -14,3 +14,7 @@ def main() -> None:
 
     curve = model.run_learning_curve(df, "lr", model.DETECTORS["lr"])
     plot.plot_learning_curve(curve)
+
+    domains = model.run_domains(df, "lr", model.DETECTORS["lr"])
+    plot.plot_domains(domains)
+    domains.drop(columns="wrong").to_csv("docs/report/domains.csv", index=False)

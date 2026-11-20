@@ -46,6 +46,23 @@ def plot_learning_curve(curve, path="docs/report/learning_curve.pdf"):
     fig.savefig(path)
 
 
+def plot_domains(res, path="docs/report/domain_grid.pdf"):
+    """ mean AUROC per test domain and transfer type, one heatmap """
+    cols = ["same generator", "within chat", "within completion", "across paradigm"]
+    grid = res.groupby(["domain", "transfer"])["auroc"].mean().unstack()[cols]
+    fig, ax = plt.subplots(figsize=(4.4, 3.4), constrained_layout=True)
+    im = ax.imshow(grid, cmap="Blues", vmin=0.5, vmax=1.0, aspect="auto")
+    ax.set(xticks=range(len(cols)), xticklabels=[c.replace(" ", "\n") for c in cols],
+           yticks=range(len(grid)), yticklabels=grid.index, xlabel="Transfer type", ylabel="Test domain")
+    ax.tick_params(axis="x", labelsize=7)
+    for i in range(grid.shape[0]):
+        for j in range(grid.shape[1]):
+            v = grid.iat[i, j]
+            ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=8, color="white" if v > 0.8 else "black")
+    fig.colorbar(im, ax=ax, label="AUROC", shrink=0.8)
+    fig.savefig(path)
+
+
 def plot_ablation(abl, path="docs/report/ablation.pdf"):
     """ AUROC vs words removed, ChatGPT and GPT-4 cross cells vs their same generator cells, shared vs random words """
     pair = {"chatgpt", "gpt4"}
