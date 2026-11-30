@@ -1,3 +1,4 @@
+import pandas as pd
 from thegenerationgap import ingest, model, plot, features
 
 def main() -> None:
@@ -18,3 +19,7 @@ def main() -> None:
     domains = model.run_domains(df, "lr", model.DETECTORS["lr"])
     plot.plot_domains(domains)
     domains.drop(columns="wrong").to_csv("docs/report/domains.csv", index=False)
+    ext = pd.concat([model.run_extension(df, ingest.load(generated=True), model.MARKDOWN).assign(variant="markdown"),
+                     model.run_extension(df, ingest.load(generated=True, markdown=False)).assign(variant="stripped")])
+    ext.drop(columns="wrong").to_csv("docs/report/extension.csv", index=False)
+    plot.plot_grids(ext[ext["variant"] == "markdown"], "auroc", path="docs/report/extension_auroc_grid.pdf")

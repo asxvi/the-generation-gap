@@ -9,7 +9,7 @@ def plot_grids(results, metric="acc", path=None):
     """ one train generator x test generator heatmap of one metric per detector, side by side """
     rows, cols = results["train_gen"].unique(), results["test_gen"].unique()
     dets = results["detector"].unique()
-    fig, axes = plt.subplots(1, len(dets), figsize=(3.5 * len(dets), 3),
+    fig, axes = plt.subplots(1, len(dets), figsize=(max(3.5, 0.65 * len(cols)) * len(dets), max(3, 0.5 * len(rows))),
                              squeeze=False, constrained_layout=True)
     for ax, det in zip(axes[0], dets):
         grid = (results[results["detector"] == det]
@@ -20,6 +20,7 @@ def plot_grids(results, metric="acc", path=None):
         ax.set(title=det.upper(), xlabel="Test generator", ylabel="Train generator",
                xticks=range(len(cols)), xticklabels=cols,
                yticks=range(len(rows)), yticklabels=rows)
+        ax.tick_params(axis="x", labelrotation=45)
         for i in range(len(rows)):
             for j in range(len(cols)):
                 v = grid.iat[i, j]
