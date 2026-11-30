@@ -9,7 +9,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 def weights(train:pd.DataFrame) -> pd.DataFrame:
     """ tuned LR weight of every word, one column per train generator. Positive = AI, negative = human """
     cols = {}
-    for gen in ingest.GENERATORS:
+    for gen in ingest.generators(train):
         x, y, _ = model.human_vs(train, gen)
         v = TfidfVectorizer()
         clf = clone(model.DETECTORS["lr"]).fit(v.fit_transform(x), y)
