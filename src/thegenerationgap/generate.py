@@ -5,16 +5,17 @@ import pandas as pd
 from openai import OpenAI
 
 
-# name in our data -> API id, lowest reasoning effort (None = not a reasoning model), USD per 1M input and output tokens
+# {our name -> API id, min reasoning effort(None = notreasoning model), price 1M input and output tokens}
+# 11/2026 avaliability and prices
 MODELS = {"gpt4o": ("gpt-4o", None, (2.50, 10.0)),
 		  "gpt5": ("gpt-5", "minimal", (1.25, 10.0)),
 		  "gpt6": ("gpt-6.1-terra", "none", (1.00, 5.00))}
 OUT_DIR = ingest.DATA_DIR / "generated"
-MAX_TOKENS = 250   # gpt-5 uses about 1.6 tokens per word, we keep the first 100 words
+MAX_TOKENS = 250
 
 
 def prompts(source_ids) -> pd.DataFrame:
-	""" RAID chat template prompt (the one ChatGPT and GPT-4 got) for each source_id """
+	""" get the prompt ChatGPT or GPT-4 uses for each source_id """
 	with ingest.connect(read_only=True) as con:
 		con.register("ids", pd.DataFrame({"source_id": list(source_ids)}))
 		return con.sql("""select distinct source_id, domain, prompt from raid
@@ -23,7 +24,7 @@ def prompts(source_ids) -> pd.DataFrame:
 
 def order(df, seed=0):
 	"""
-	train and test source_ids of the main split in a fixed shuffled order, so a bigger n in run only adds new prompts.
+	train and test source_ids of the main split in a fixed shuffled order to avoid duplicate work (bigger n in run only adds new prompts)
 	recipes are dropped after the shuffle so the order of the other prompts stays the same
 	"""
 	train, test = model.build_data_split(df)
@@ -51,8 +52,9 @@ def generate(client, name, prompt) -> dict:
 
 def run(n_train, n_test, names=tuple(MODELS), workers=8):
 	"""
-	generate the first n_train and n_test prompts from order for each model, one csv per model in OUT_DIR.
-	prompts already saved are skipped, so a rerun or a bigger n never pays twice
+	generate the first n_train and n_test prompts from order for each model.
+ 	output: one csv per model in OUT_DIR.
+	note: prompts already saved are skipped. so a rerun or a bigger n never pays twice
 	"""
 	train, test = order(ingest.load())
 	p = prompts(list(train[:n_train]) + list(test[:n_test]))
@@ -83,7 +85,7 @@ def run(n_train, n_test, names=tuple(MODELS), workers=8):
 
 
 def summary(n_prompts=2000):
-	""" tokens, length and cost per model so far, cost projected to n_prompts """
+	""" tokens, length, cost per model so far, cost projected to n_prompts """
 	rows = []
 	for name, (model_id, _, (price_in, price_out)) in MODELS.items():
 		path = OUT_DIR / f"{name}.csv"

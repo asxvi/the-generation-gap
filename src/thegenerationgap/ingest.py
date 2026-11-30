@@ -14,7 +14,7 @@ GEN_DIR = DATA_DIR / "generated"
 
 
 def generators(df):
-	""" generators present in df, in GENERATORS order """
+	""" get all unique generators in a df """
 	return [g for g in GENERATORS if g in set(df["model"])]
 
 
@@ -26,8 +26,8 @@ N_WORDS = 100
 
 def query(n_words=N_WORDS, generated=False, markdown=True):
 	"""
-	SQL for the dataset. keeps prompts (source_id) that every source answered, so all sources share the same prompts,
-	then cuts each text to its first n_words. generated adds the generate.py csvs, markdown=False strips # and *
+	main filter from raw dataset to working dataset. keeps source_id(prompts) that every source answered.
+	cuts each text to its first n_words. generated adds the generate.py csvs, markdown=False strips # and *
 	"""
 	text = "regexp_replace(generation, '<[^>]+>', ' ', 'g')"   # drop html tags, only human imdb reviews have them
 	if not markdown:
@@ -35,7 +35,7 @@ def query(n_words=N_WORDS, generated=False, markdown=True):
 
 	new = ""
 	if generated:
-		files = [str(GEN_DIR / f"{g}.csv") for g in ("gpt4o", "gpt5", "gpt6")]   # by name, pilot.csv in the same folder has other columns
+		files = [str(GEN_DIR / f"{g}.csv") for g in ("gpt4o", "gpt5", "gpt6")]   # by name pilot.csv in the same folder has other columns
 		new = f"union all by name select source_id, model, domain, generation from read_csv({files}) where domain <> 'recipes'"
 
 	return f"""
@@ -66,7 +66,7 @@ order by source_id, model   -- fixed row order, the MLP depends on it
 
 
 def connect(db=DB_PATH, read_only=False):
-	""" duckdb connection to the RAID database """
+	""" duckdb conn to local RAID db """
 	return duckdb.connect(db, read_only=read_only)
 
 
@@ -81,7 +81,7 @@ def build_db():
 
 
 def load(db=DB_PATH, n_words=N_WORDS, generated=False, markdown=True):
-	""" the dataset from query as a DataFrame, one row per (source_id, model) """
+	""" loads fully processed raw dataset into df """
 	with duckdb.connect(db, read_only=True) as con:
 		return con.sql(query(n_words, generated, markdown)).df()
 
@@ -93,7 +93,7 @@ def get(tablename, db=DB_PATH):
 
 
 def df_to_table(df, tablename, db=DB_PATH, drop=False):
-	""" convert an in memory df into a duckdb table inside the db """
+	""" df -> table in db """
 	with duckdb.connect(db) as con:
 		if drop:
 			con.sql(f"DROP TABLE IF EXISTS {tablename};")

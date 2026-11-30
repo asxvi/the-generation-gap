@@ -33,10 +33,10 @@ def plot_grids(results, metric="acc", path=None):
 						color="white" if v > 0.8 else "black")
 
 	fig.colorbar(im, ax=axes, label=LABELS[metric], shrink=0.8)
-	fig.savefig(path or f"docs/report/{metric}_grid.pdf")
+	fig.savefig(path or f"report/src/{metric}_grid.pdf")
 
 
-def plot_learning_curve(curve, path="docs/report/learning_curve.pdf"):
+def plot_learning_curve(curve, path="report/src/learning_curve.pdf"):
 	""" mean accuracy per transfer type vs number of training prompts, one line each. curve from run_learning_curve """
 	means = curve.groupby(["transfer", "n_prompts"])["acc"].mean().unstack(0)
 	fig, ax = plt.subplots(figsize=(3.3, 2.4), constrained_layout=True)
@@ -55,7 +55,7 @@ def plot_learning_curve(curve, path="docs/report/learning_curve.pdf"):
 	fig.savefig(path)
 
 
-def plot_domains(res, path="docs/report/domain_grid.pdf"):
+def plot_domains(res, path="report/src/domain_grid.pdf"):
 	""" mean AUROC per test domain and transfer type, one heatmap. res from run_domains """
 	cols = ["same generator", "within chat", "within completion", "across paradigm"]
 	grid = res.groupby(["domain", "transfer"])["auroc"].mean().unstack()[cols]
@@ -75,7 +75,7 @@ def plot_domains(res, path="docs/report/domain_grid.pdf"):
 	fig.savefig(path)
 
 
-def plot_ablation(abl, path="docs/report/ablation.pdf"):
+def plot_ablation(abl, path="report/src/ablation.pdf"):
 	"""
 	AUROC vs words removed (features.ablate) for the ChatGPT and GPT-4 cells.
 	cross cells vs same generator cells, solid = shared words removed, dashed = random words removed

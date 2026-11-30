@@ -12,7 +12,7 @@ uv sync
 uv run thegenerationgap
 ```
 
-The first run downloads RAID (800 MB) and builds `data/raid.db`. Every run writes the figures and tables to `docs/report/`.
+The first run downloads RAID (800 MB) and builds `data/raid.db`. Every run writes the figures and tables to `report/src/`.
 
 ## Data
 

@@ -11,7 +11,7 @@ train_none.csv
 
 # report and intermediate stuff
 report-*.md
-docs/report
+report/
 
 # secrets
 .env

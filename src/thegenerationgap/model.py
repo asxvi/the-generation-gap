@@ -12,6 +12,18 @@ from sklearn.neural_network import MLPClassifier
 from sklearn.metrics import accuracy_score, recall_score, roc_auc_score
 
 
+'''
+# why these: give probabilites, work on sparse data, can extract words
+ Naive Bayes 		  	- generative, linear
+ Logistic Regression 	- discriminative, linear
+ MLP 					- discriminative, non linear
+
+# why not these: they od, dupes, or not right fit
+ decision trees, random forests, GD - split per word. TF/IDF is sparse text. So not the right fit
+ KNN, linear SVM	- similar to LR but no probabilies output
+ 
+# parameters were tuned via grid search in model.tune()
+'''
 DETECTORS = {"nb": MultinomialNB(alpha=0.3), "lr": LogisticRegression(C=10, max_iter=1000),   # tuned by tune()
 			 "mlp": MLPClassifier(hidden_layer_sizes=(100,), early_stopping=True, random_state=0)}
 
