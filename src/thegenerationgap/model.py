@@ -13,49 +13,49 @@ from sklearn.metrics import accuracy_score, recall_score, roc_auc_score
 
 
 DETECTORS = {"nb": MultinomialNB(alpha=0.3), "lr": LogisticRegression(C=10, max_iter=1000),   # tuned by tune()
-             "mlp": MLPClassifier(hidden_layer_sizes=(100,), early_stopping=True, random_state=0)}
+			 "mlp": MLPClassifier(hidden_layer_sizes=(100,), early_stopping=True, random_state=0)}
 
 
 def build_data_split(df:pd.DataFrame, test_size=0.2, seed=0):
-    """ split df by group based splitting approach to keep source_id's fully within only train or test set"""
-    gss = GroupShuffleSplit(n_splits=1, test_size=test_size, random_state=seed)
-    train_idx, test_idx = next(gss.split(df, groups=df["source_id"]))
-    train, test = df.iloc[train_idx], df.iloc[test_idx]
-    return train, test
+	""" split df by group based splitting approach to keep source_id's fully within only train or test set"""
+	gss = GroupShuffleSplit(n_splits=1, test_size=test_size, random_state=seed)
+	train_idx, test_idx = next(gss.split(df, groups=df["source_id"]))
+	train, test = df.iloc[train_idx], df.iloc[test_idx]
+	return train, test
 
 
 def human_vs(df:pd.DataFrame, gen:str):
-    """ human vs one generator. Returns text, is_ai, source_id """
-    d = df[df['model'].isin(['human', gen])]
-    return d['text'], d['is_ai'], d['source_id']
+	""" human vs one generator. Returns text, is_ai, source_id """
+	d = df[df['model'].isin(['human', gen])]
+	return d['text'], d['is_ai'], d['source_id']
 
 
 def bootstrap(y, pred, prob, groups, n=1000, seed=0):
-    """ 95% intervals for acc and auroc, resampling whole source_ids with replacement """
-    y, pred, prob = np.asarray(y), np.asarray(pred), np.asarray(prob)
-    _, g = np.unique(groups, return_inverse=True)
-    k = g.max() + 1
-    correct = pred == y
-    rng = np.random.default_rng(seed)
-    accs, aucs = [], []
-    for _ in range(n):
-        w = np.bincount(rng.integers(0, k, k), minlength=k)[g]   # times each row's prompt was drawn
-        accs.append(np.average(correct, weights=w))
-        aucs.append(roc_auc_score(y, prob, sample_weight=w))
-    (acc_lo, acc_hi), (auc_lo, auc_hi) = np.percentile(accs, [2.5, 97.5]), np.percentile(aucs, [2.5, 97.5])
-    return {"acc_lo": acc_lo, "acc_hi": acc_hi, "auroc_lo": auc_lo, "auroc_hi": auc_hi}
+	""" 95% intervals for acc and auroc, resampling whole source_ids with replacement """
+	y, pred, prob = np.asarray(y), np.asarray(pred), np.asarray(prob)
+	_, g = np.unique(groups, return_inverse=True)
+	k = g.max() + 1
+	correct = pred == y
+	rng = np.random.default_rng(seed)
+	accs, aucs = [], []
+	for _ in range(n):
+		w = np.bincount(rng.integers(0, k, k), minlength=k)[g]   # times each row's prompt was drawn
+		accs.append(np.average(correct, weights=w))
+		aucs.append(roc_auc_score(y, prob, sample_weight=w))
+	(acc_lo, acc_hi), (auc_lo, auc_hi) = np.percentile(accs, [2.5, 97.5]), np.percentile(aucs, [2.5, 97.5])
+	return {"acc_lo": acc_lo, "acc_hi": acc_hi, "auroc_lo": auc_lo, "auroc_hi": auc_hi}
 
 
 def score(vectorizer, clf, xte, yte, groups) -> dict:
-    """ metrics for one fitted detector on one test set """
-    Xte = vectorizer.transform(xte)   # reuse vocabulary from train
-    pred, prob = clf.predict(Xte), clf.predict_proba(Xte)[:, 1]
-    return {"acc": accuracy_score(yte, pred),
-            "auroc": roc_auc_score(yte, prob),
-            "recall_human": recall_score(yte, pred, pos_label=0),
-            "recall_ai": recall_score(yte, pred, pos_label=1),
-            "wrong": pd.Series(prob, index=xte.index)[pred != yte],   # probability of AI for misclassified rows
-            **bootstrap(yte, pred, prob, groups)}
+	""" metrics for one fitted detector on one test set """
+	Xte = vectorizer.transform(xte)   # reuse vocabulary from train
+	pred, prob = clf.predict(Xte), clf.predict_proba(Xte)[:, 1]
+	return {"acc": accuracy_score(yte, pred),
+			"auroc": roc_auc_score(yte, prob),
+			"recall_human": recall_score(yte, pred, pos_label=0),
+			"recall_ai": recall_score(yte, pred, pos_label=1),
+			"wrong": pd.Series(prob, index=xte.index)[pred != yte],   # probability of AI for misclassified rows
+			**bootstrap(yte, pred, prob, groups)}
 
 
 WORDS = r"(?u)\b\w\w+\b"           # sklearn default, symbols dropped
@@ -63,97 +63,97 @@ MARKDOWN = WORDS + r"|[#*]+"        # also counts markdown runs like ** and ## a
 
 
 def sweep(train, test, name, clf, stop_words=None, by=None, token_pattern=WORDS):
-    """ generator sweep for one detector, one fit per train generator. Returns one row per (train_gen, test_gen),
-        or per (train_gen, test_gen, value of by) when by names a test column """
-    scores = []
-    for g1 in ingest.generators(train):
-        xtr, ytr, _ = human_vs(train, g1)
-        vectorizer = TfidfVectorizer(stop_words=stop_words, token_pattern=token_pattern)
-        clf.fit(vectorizer.fit_transform(xtr), ytr)
-        for g2 in ingest.generators(test):
-            for key, part in (test.groupby(by) if by else [(None, test)]):
-                row = {"detector": name, "train_gen": g1, "test_gen": g2, **({by: key} if by else {})}
-                scores.append({**row, **score(vectorizer, clf, *human_vs(part, g2))})
-    return pd.DataFrame(scores)
-            
-            
+	""" generator sweep for one detector, one fit per train generator. Returns one row per (train_gen, test_gen),
+		or per (train_gen, test_gen, value of by) when by names a test column """
+	scores = []
+	for g1 in ingest.generators(train):
+		xtr, ytr, _ = human_vs(train, g1)
+		vectorizer = TfidfVectorizer(stop_words=stop_words, token_pattern=token_pattern)
+		clf.fit(vectorizer.fit_transform(xtr), ytr)
+		for g2 in ingest.generators(test):
+			for key, part in (test.groupby(by) if by else [(None, test)]):
+				row = {"detector": name, "train_gen": g1, "test_gen": g2, **({by: key} if by else {})}
+				scores.append({**row, **score(vectorizer, clf, *human_vs(part, g2))})
+	return pd.DataFrame(scores)
+			
+			
 GRIDS = {"nb": {"alpha": [0.01, 0.03, 0.1, 0.3, 1.0]},
-         "lr": {"C": [1, 3, 10, 30, 100]},
-         "mlp": {"hidden_layer_sizes": [(50,), (100,), (200,)]}}
+		 "lr": {"C": [1, 3, 10, 30, 100]},
+		 "mlp": {"hidden_layer_sizes": [(50,), (100,), (200,)]}}
 
 
 def tune(train:pd.DataFrame, folds=3):
-    """ cross validated AUROC for every GRIDS setting, per detector and train generator. Train split only """
-    rows = []
-    for name, grid in GRIDS.items():
-        for gen in ingest.generators(train):
-            x, y, groups = human_vs(train, gen)
-            pipe = Pipeline([("tfidf", TfidfVectorizer()), ("clf", clone(DETECTORS[name]))])   # tfidf refit per fold
-            search = GridSearchCV(pipe, {f"clf__{k}": v for k, v in grid.items()}, scoring="roc_auc",
-                                  cv=GroupKFold(folds), n_jobs=4)
-            search.fit(x, y, groups=groups)
-            for params, cv in zip(search.cv_results_["params"], search.cv_results_["mean_test_score"]):
-                rows.append({"detector": name, "train_gen": gen, "setting": str(list(params.values())[0]), "cv_auroc": cv})
-    return pd.DataFrame(rows)
+	""" cross validated AUROC for every GRIDS setting, per detector and train generator. Train split only """
+	rows = []
+	for name, grid in GRIDS.items():
+		for gen in ingest.generators(train):
+			x, y, groups = human_vs(train, gen)
+			pipe = Pipeline([("tfidf", TfidfVectorizer()), ("clf", clone(DETECTORS[name]))])   # tfidf refit per fold
+			search = GridSearchCV(pipe, {f"clf__{k}": v for k, v in grid.items()}, scoring="roc_auc",
+								  cv=GroupKFold(folds), n_jobs=4)
+			search.fit(x, y, groups=groups)
+			for params, cv in zip(search.cv_results_["params"], search.cv_results_["mean_test_score"]):
+				rows.append({"detector": name, "train_gen": gen, "setting": str(list(params.values())[0]), "cv_auroc": cv})
+	return pd.DataFrame(rows)
 
 
 def misclassified(grid:pd.DataFrame, df:pd.DataFrame, n=3):
-    """ the n most confident errors per grid cell and class, joined with their test rows """
-    _, test = build_data_split(df)
-    cells = []
-    for _, cell in grid.iterrows():
-        w = test.loc[cell["wrong"].index, ["source_id", "domain", "model", "is_ai", "text"]]
-        w = w.assign(detector=cell["detector"], train_gen=cell["train_gen"], test_gen=cell["test_gen"], prob=cell["wrong"])
-        w = w.iloc[(w["prob"] - 0.5).abs().argsort()[::-1]]   # most confident mistakes first
-        cells.append(w.groupby("is_ai").head(n))
-    return pd.concat(cells)
+	""" the n most confident errors per grid cell and class, joined with their test rows """
+	_, test = build_data_split(df)
+	cells = []
+	for _, cell in grid.iterrows():
+		w = test.loc[cell["wrong"].index, ["source_id", "domain", "model", "is_ai", "text"]]
+		w = w.assign(detector=cell["detector"], train_gen=cell["train_gen"], test_gen=cell["test_gen"], prob=cell["wrong"])
+		w = w.iloc[(w["prob"] - 0.5).abs().argsort()[::-1]]   # most confident mistakes first
+		cells.append(w.groupby("is_ai").head(n))
+	return pd.concat(cells)
 
 
 def run_sweep(df:pd.DataFrame):
-    """ split df, then sweep every detector """
-    train, test = build_data_split(df)
-    return pd.concat([sweep(train, test, name, clf) for name, clf in DETECTORS.items()])
+	""" split df, then sweep every detector """
+	train, test = build_data_split(df)
+	return pd.concat([sweep(train, test, name, clf) for name, clf in DETECTORS.items()])
 
 
 CHAT = {"chatgpt", "gpt4", "gpt4o", "gpt5", "gpt6"}
 
 def transfer_type(train_gen, test_gen):
-    """ label one grid cell by the kind of transfer it measures """
-    if train_gen == test_gen:
-        return "same generator"
-    if train_gen in CHAT and test_gen in CHAT:
-        return "within chat"
-    if train_gen not in CHAT and test_gen not in CHAT:
-        return "within completion"
-    return "across paradigm"
+	""" label one grid cell by the kind of transfer it measures """
+	if train_gen == test_gen:
+		return "same generator"
+	if train_gen in CHAT and test_gen in CHAT:
+		return "within chat"
+	if train_gen not in CHAT and test_gen not in CHAT:
+		return "within completion"
+	return "across paradigm"
 
 
 def run_domains(df:pd.DataFrame, name, clf):
-    """ generator sweep trained on every domain, scored on each test domain separately """
-    train, test = build_data_split(df)
-    out = sweep(train, test, name, clf, by="domain")
-    out["transfer"] = [transfer_type(a, b) for a, b in zip(out["train_gen"], out["test_gen"])]
-    return out
+	""" generator sweep trained on every domain, scored on each test domain separately """
+	train, test = build_data_split(df)
+	out = sweep(train, test, name, clf, by="domain")
+	out["transfer"] = [transfer_type(a, b) for a, b in zip(out["train_gen"], out["test_gen"])]
+	return out
 
 
 def run_extension(df:pd.DataFrame, ext:pd.DataFrame, token_pattern=WORDS):
-    """ sweep every detector on the 7 generator set, reusing the train and test source_ids of the main split """
-    train_ids = set(build_data_split(df)[0]["source_id"])
-    train, test = ext[ext["source_id"].isin(train_ids)], ext[~ext["source_id"].isin(train_ids)]
-    return pd.concat([sweep(train, test, name, clone(clf), token_pattern=token_pattern) for name, clf in DETECTORS.items()])
+	""" sweep every detector on the 7 generator set, reusing the train and test source_ids of the main split """
+	train_ids = set(build_data_split(df)[0]["source_id"])
+	train, test = ext[ext["source_id"].isin(train_ids)], ext[~ext["source_id"].isin(train_ids)]
+	return pd.concat([sweep(train, test, name, clone(clf), token_pattern=token_pattern) for name, clf in DETECTORS.items()])
 
 
 def run_learning_curve(df:pd.DataFrame, name, clf, fracs=(0.1, 0.25, 0.5, 1.0), seed=0):
-    """ rerun the generator sweep on growing fractions of the training prompts, test set fixed.
-        subsamples by source_id so no prompt crosses train and test """
-    train, test = build_data_split(df, seed=seed)
-    ids = train["source_id"].drop_duplicates().sample(frac=1, random_state=seed)
-    curves = []
-    for frac in fracs:
-        sub = train[train["source_id"].isin(ids[:int(frac * len(ids))])]
-        res = sweep(sub, test, name, clf)
-        res["n_prompts"] = sub["source_id"].nunique()
-        curves.append(res)
-    out = pd.concat(curves)
-    out["transfer"] = [transfer_type(a, b) for a, b in zip(out["train_gen"], out["test_gen"])]
-    return out
+	""" rerun the generator sweep on growing fractions of the training prompts, test set fixed.
+		subsamples by source_id so no prompt crosses train and test """
+	train, test = build_data_split(df, seed=seed)
+	ids = train["source_id"].drop_duplicates().sample(frac=1, random_state=seed)
+	curves = []
+	for frac in fracs:
+		sub = train[train["source_id"].isin(ids[:int(frac * len(ids))])]
+		res = sweep(sub, test, name, clf)
+		res["n_prompts"] = sub["source_id"].nunique()
+		curves.append(res)
+	out = pd.concat(curves)
+	out["transfer"] = [transfer_type(a, b) for a, b in zip(out["train_gen"], out["test_gen"])]
+	return out
