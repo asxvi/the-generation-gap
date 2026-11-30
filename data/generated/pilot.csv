@@ -1,0 +1,405 @@
+source_id,domain,prompt,template,model_id,text,in,out,reasoning,words,cost
+016b0acf-f5df-4b31-a989-8cc1d02f78d1,books,"The following is the full text of a plot summary for a novel titled ""Girl, Interrupted"" from wikipedia.org:",cont,gpt-6-luna,Please paste the plot summary and let me know what you’d like me to do with it.,29,110,85,17,2.895e-05
+016b0acf-f5df-4b31-a989-8cc1d02f78d1,books,"The following is the full text of a plot summary for a novel titled ""Girl, Interrupted"" from wikipedia.org:",cont,gpt-5.6-luna,"Please provide the plot summary text, and let me know what you’d like me to do with it.",29,49,22,18,3.23e-05
+040966db-ee1a-400d-a406-0455db429276,news,"Write the body of a BBC news article titled ""US retail sales surge in December"". Do not repeat the title.",chat,gpt-6-luna,,29,1000,1000,0,0.00025145
+040966db-ee1a-400d-a406-0455db429276,news,"Write the body of a BBC news article titled ""US retail sales surge in December"". Do not repeat the title.",chat,gpt-5.6-luna,"US shoppers increased their spending sharply in December, suggesting the world’s largest economy ended the year on a strong note.
+
+Retail sales rose 0.6% from November, according to figures from the US Commerce Department. Economists had expected a smaller increase.
+
+The figures were boosted by higher sales at car dealerships, clothing shops and restaurants. Excluding cars and fuel, sales also increased, pointing to broad-based consumer demand.
+
+The results provide fresh evidence that the US economy remains resilient despite high interest rates and continued concerns about the cost of living. Consumer spending accounts for more than two-thirds of economic activity in the US.
+
+The strong performance also capped a robust holiday shopping season. Retailers had faced uncertainty over inflation and borrowing costs, but shoppers continued to spend on gifts, travel and dining.
+
+The figures may complicate the Federal Reserve’s plans to reduce interest rates. While inflation has eased considerably from its peak, persistent consumer demand could make policymakers more cautious about cutting rates quickly.
+
+Markets are still expecting interest rates to fall this year, although the timing and pace of any reductions remain uncertain.",29,487,265,183,0.00029509999999999996
+0131a0e4-e441-4089-9245-72f4783ff81d,poetry,"Write the body of a poem titled ""A True Account Of Talking To The Sun On Fire Island"". Do not repeat the title.",chat,gpt-6-luna,"The sun came down to the ferry dock  
+with salt on its sleeves  
+and a red seam opening  
+along the edge of the water.
+
+I asked what it wanted  
+from all those houses hidden in the pines,  
+from the beach grass bent like listeners,  
+from us, carrying our small hours  
+in paper cups.
+
+It said: Nothing.  
+I have been giving this away  
+for longer than you have had names  
+for wanting.
+
+Then it leaned on the horizon  
+and the whole island brightened—  
+porch screens, gull bones, wet footprints,  
+the coins of light trembling  
+in the inlet.
+
+I asked if it was lonely.
+
+The sun laughed,  
+and every window answered.",32,200,51,109,5.16e-05
+0131a0e4-e441-4089-9245-72f4783ff81d,poetry,"Write the body of a poem titled ""A True Account Of Talking To The Sun On Fire Island"". Do not repeat the title.",chat,gpt-5.6-luna,"At the edge of the island, where the dunes  
+kept their pale counsel and the ocean  
+unbuttoned itself against the shore,  
+I found the sun lowering its red ear.
+
+I said, I have come to ask what lasts.  
+It said, Salt. The body. The names  
+we give the wind before it takes them.
+
+I said, I have loved badly.  
+It said, You have loved under weather—  
+what else could you have done?
+
+Behind me, the boardwalk filled with footsteps,  
+bicycles, the small bright arguments of gulls.  
+Ahead, the water held a road of fire  
+that led nowhere I could see.
+
+The sun was not kind. It was honest.  
+It told me every day ends burning,  
+that even the brightest thing must sink  
+without apology into the blue.
+
+Then it touched my face with its last warmth  
+and asked me to carry this back:  
+the world is not waiting to be saved,  
+only witnessed, and entered, and left  
+with both hands open.",32,263,43,161,0.00016099999999999998
+05412f27-9315-4dcc-a034-c1d3da87ad4b,reddit,"Write just the body of a Reddit post titled ""What should be done about people who still refuse to recognize the legitimacy of Biden's win and who continue to support dangerous movements like Qanon?"". Do not repeat the title.",chat,gpt-6-luna,"I’m concerned about the damage election denial and conspiracy movements can do to trust in democratic institutions and to people’s relationships with family and neighbors. At the same time, treating everyone who believes these claims as an enemy seems unlikely to change minds and may push some people further into those communities.
+
+What approaches have actually helped? How should we balance patient, good-faith conversation and media literacy with accountability for threats, harassment, or attempts to undermine elections? I’m interested in practical ways to protect democratic institutions while leaving room for people to reconsider their views and reconnect with others.",50,221,102,99,5.775e-05
+05412f27-9315-4dcc-a034-c1d3da87ad4b,reddit,"Write just the body of a Reddit post titled ""What should be done about people who still refuse to recognize the legitimacy of Biden's win and who continue to support dangerous movements like Qanon?"". Do not repeat the title.",chat,gpt-5.6-luna,"People are free to hold unpopular political beliefs, but that freedom does not extend to threats, harassment, intimidation, or violence. The best response to election denial and movements like QAnon is a combination of patience, factual information, media literacy, and clear consequences for genuinely dangerous conduct.
+
+Arguing with every conspiracy claim may not change someone’s mind, but calmly correcting misinformation can help people who are undecided or being drawn in. Communities and platforms should enforce consistent rules against threats, doxxing, incitement, and coordinated harassment, regardless of political affiliation. Law enforcement should focus on specific criminal behavior—not beliefs alone—and due process must be respected.
+
+It is also important to understand why people become attracted to these movements: distrust, isolation, fear, and a desire for belonging. Rebuilding trust in local institutions, supporting reliable journalism, and encouraging respectful civic participation may do more than simply insulting or dismissing people. We should defend democratic institutions firmly while leaving room for people to reconsider their views without being permanently dehumanized.",50,247,36,165,0.00015319999999999998
+00664552-af87-4295-a1bc-9149639bbe92,abstracts,"Write the abstract for the academic paper titled ""Semantic Segmentation via Highly Fused Convolutional Network with Multiple Soft Cost Functions"".",chat,gpt-6-luna,"Semantic segmentation requires models to combine fine-grained spatial detail with broad semantic context while producing coherent pixel-level predictions. We propose a highly fused convolutional network (HF-CNN) that integrates feature representations from multiple stages of a convolutional architecture. This fusion enables low-level localization cues and high-level semantic information to contribute jointly to dense classification. To guide learning beyond a single pixel-wise objective, the network is trained with multiple differentiable soft cost functions that provide complementary supervision for its predictions. The resulting framework is end-to-end trainable and designed to improve the balance between class discrimination and spatial accuracy. Experiments on semantic-segmentation benchmarks demonstrate the effectiveness of combining extensive feature fusion with multiple soft costs, and comparisons with conventional single-cost approaches highlight the value of the joint design. These results suggest that highly fused representations and complementary training objectives provide a practical approach to accurate semantic segmentation.",32,763,583,144,0.00019234999999999999
+00664552-af87-4295-a1bc-9149639bbe92,abstracts,"Write the abstract for the academic paper titled ""Semantic Segmentation via Highly Fused Convolutional Network with Multiple Soft Cost Functions"".",chat,gpt-5.6-luna,"**Abstract**  
+Semantic segmentation requires models to assign a precise semantic label to every pixel while preserving object boundaries and recovering fine details. Although convolutional neural networks have achieved strong performance in this task, their effectiveness is often limited by the loss of spatial information during feature extraction, insufficient interaction between low- and high-level representations, and severe class imbalance. This paper presents a highly fused convolutional network (HFCN) for semantic segmentation. The proposed architecture densely integrates multi-level features through hierarchical fusion, enabling the network to exploit contextual information while retaining fine-grained spatial details. In addition, a multiple-soft-cost learning strategy is introduced to jointly optimize complementary segmentation objectives. By combining region-, pixel-, and boundary-sensitive costs, the model improves class discrimination, reduces the influence of imbalanced annotations, and promotes accurate contour localization. Extensive experiments on benchmark segmentation datasets demonstrate that HFCN consistently outperforms conventional encoder–decoder and single-loss baselines in terms of intersection over union, Dice score, and pixel accuracy. Ablation studies further verify the contributions of the feature-fusion design and the proposed cost-function combination. The results show that highly fused representations together with complementary soft costs provide an effective and robust framework for accurate semantic segmentation.",32,436,186,193,0.00026479999999999993
+0302bf69-57ae-4c34-b8c8-557ca8bdaf61,reddit,"The following is the full text of a post titled ""I'm scarred for life and I don't think I'll ever cut again"" from reddit.com:",cont,gpt-6-luna,"I only see the title, not the post’s text. Please paste the post and let me know what you’d like me to do with it—summarize it, analyze it, or help draft a response.",35,138,88,33,3.625e-05
+0302bf69-57ae-4c34-b8c8-557ca8bdaf61,reddit,"The following is the full text of a post titled ""I'm scarred for life and I don't think I'll ever cut again"" from reddit.com:",cont,gpt-5.6-luna,"Please paste the full text of the Reddit post and let me know what you’d like me to do with it—e.g., summarize, analyze, or help draft a compassionate response.",35,77,34,29,4.9699999999999995e-05
+0302bf69-57ae-4c34-b8c8-557ca8bdaf61,reddit,"Write just the body of a Reddit post titled ""I'm scarred for life and I don't think I'll ever cut again"". Do not repeat the title.",chat,gpt-6-luna,"I’ve been dealing with this for a while, and last night I slipped. I’m physically okay, but seeing the marks afterward hit me harder than I expected. I keep thinking about how they may stay with me, and how close I came to making a moment of pain into something permanent.
+
+I’m not posting for sympathy. I think I need to say it plainly: I don’t want to do this again. I’ve told someone I trust, and I’m going to look for professional help instead of trying to handle everything alone.
+
+If you’re struggling too, please tell someone—even if all you can manage is “I’m not safe by myself right now.” You deserve help before things get worse.",36,356,208,118,9.08e-05
+0302bf69-57ae-4c34-b8c8-557ca8bdaf61,reddit,"Write just the body of a Reddit post titled ""I'm scarred for life and I don't think I'll ever cut again"". Do not repeat the title.",chat,gpt-5.6-luna,"I never thought one moment could change the way I see myself forever, but it did. I have scars now—some visible, some not—and I’m still trying to accept that they’re part of me. I regret hurting myself, but I’m also trying not to hate the version of me who was struggling enough to do it.
+
+I don’t want to cut again. I’m scared of slipping back when things get overwhelming, so I’m finally telling people instead of pretending I’m fine. I’ve started removing anything I might use, reaching out when the urges hit, and looking for professional help. It’s embarrassing and difficult, but I know keeping this secret won’t make it go away.
+
+If you’ve been through this too, how did you learn to live with the scars and get through the urges? I could really use some hope right now.",36,251,73,141,0.00015419999999999998
+01c43bf8-c3a4-44e8-8e4d-a356dd3d57e9,reviews,"Write the body of an IMDb review for the movie ""Catch Me If You Can"". Do not give it a title.",chat,gpt-6-luna,"A stylish cat-and-mouse story with a surprising amount of heart, *Catch Me If You Can* is as entertaining as it is clever. Leonardo DiCaprio gives Frank Abagnale Jr. charm and restless energy, while Tom Hanks makes Carl Hanratty a warm, quietly determined foil. Their pursuit is the film’s engine, but the story’s emotional core is Frank’s loneliness and longing for a family he can’t get back.
+
+Steven Spielberg keeps the pace lively, and the period details, playful visuals, and John Williams score give the film an effortless sense of fun. It may smooth over some of the darker implications of its true-story inspiration, but the performances and bittersweet undercurrent make it more than a clever con-artist adventure. A charming, highly rewatchable film.",30,221,54,122,5.675e-05
+01c43bf8-c3a4-44e8-8e4d-a356dd3d57e9,reviews,"Write the body of an IMDb review for the movie ""Catch Me If You Can"". Do not give it a title.",chat,gpt-5.6-luna,"“Catch Me If You Can” is an immensely entertaining cat-and-mouse story that balances humor, suspense, and emotion with remarkable ease. Leonardo DiCaprio gives Frank Abagnale Jr. charisma and vulnerability, while Tom Hanks brings warmth and quiet determination to Carl Hanratty. Their relationship gradually becomes the heart of the film, transforming what could have been a simple chase into something surprisingly moving.
+
+Steven Spielberg’s direction keeps the film fast-paced and stylish, capturing the glamour of the 1960s without losing sight of Frank’s loneliness and desire for approval. The performances, period detail, and lively score all work together beautifully. Although the story occasionally feels too polished and episodic, the charm of the cast and the film’s underlying emotional depth make it difficult not to enjoy. It is clever, funny, and heartfelt—one of Spielberg’s most accessible and rewatchable films.",30,230,45,136,0.000141
+0236f143-874e-449c-8fd8-da6467bdf3af,wiki,"The following is the full text of an article titled ""Jimmy Webb (stylist)"" from wikipedia.com:",cont,gpt-6-luna,Please paste the article text and tell me what you’d like me to do with it.,27,82,58,16,2.1850000000000003e-05
+0236f143-874e-449c-8fd8-da6467bdf3af,wiki,"The following is the full text of an article titled ""Jimmy Webb (stylist)"" from wikipedia.com:",cont,gpt-5.6-luna,"Please provide the article text and let me know what you’d like me to do with it—such as summarize it, fact-check it, rewrite it, or extract key details.",27,73,31,28,4.65e-05
+005837c3-ce2a-47b1-8e3e-eca5944718d4,recipes,"The following is the full text of a recipe for a dish called ""Spicy Italian Sausage And Homemade Crouton Stuffing"" from allrecipes.com:",cont,gpt-6-luna,I don’t see the recipe text or a specific question. Please paste the recipe and let me know what you’d like me to do with it.,38,92,56,26,2.49e-05
+005837c3-ce2a-47b1-8e3e-eca5944718d4,recipes,"The following is the full text of a recipe for a dish called ""Spicy Italian Sausage And Homemade Crouton Stuffing"" from allrecipes.com:",cont,gpt-5.6-luna,"Please provide the specific question or task you’d like me to perform with the recipe—for example, summarize it, convert the measurements, scale the servings, or extract the ingredients and instructions.",38,65,22,30,4.28e-05
+008d7b47-7bea-403d-a56a-65b72dbbdff5,recipes,"The following is the full text of a recipe for a dish called ""Awesome Stir-Fry Shrimp"" from allrecipes.com:",cont,gpt-6-luna,I don’t see the recipe text in your message. Please paste it and let me know what you’d like me to do with it.,32,99,65,24,2.635e-05
+008d7b47-7bea-403d-a56a-65b72dbbdff5,recipes,"The following is the full text of a recipe for a dish called ""Awesome Stir-Fry Shrimp"" from allrecipes.com:",cont,gpt-5.6-luna,"Please provide the recipe text and let me know what you’d like me to do with it—such as summarize it, convert the measurements, identify allergens, or adjust the servings.",32,75,33,29,4.8200000000000006e-05
+007ebe06-51b2-4d71-aca3-4a54cb5d0e30,abstracts,"The following is the full text of the abstract for a research paper titled ""A multilayer surface detector for ultracold neutrons"" from arxiv.org:",cont,gpt-6-luna,It looks like the abstract text wasn’t included. Please paste it and let me know what you’d like me to do with it.,38,80,47,23,2.1899999999999997e-05
+007ebe06-51b2-4d71-aca3-4a54cb5d0e30,abstracts,"The following is the full text of the abstract for a research paper titled ""A multilayer surface detector for ultracold neutrons"" from arxiv.org:",cont,gpt-5.6-luna,"Please provide the abstract text and let me know what you’d like me to do with it—for example, summarize it, explain it, or extract its key findings.",38,76,37,27,4.94e-05
+00664552-af87-4295-a1bc-9149639bbe92,abstracts,"The following is the full text of the abstract for a research paper titled ""Semantic Segmentation via Highly Fused Convolutional Network with Multiple Soft Cost Functions"" from arxiv.org:",cont,gpt-6-luna,It looks like the abstract itself wasn’t included. Please paste it and tell me what you’d like me to do with it.,43,96,64,22,2.615e-05
+00664552-af87-4295-a1bc-9149639bbe92,abstracts,"The following is the full text of the abstract for a research paper titled ""Semantic Segmentation via Highly Fused Convolutional Network with Multiple Soft Cost Functions"" from arxiv.org:",cont,gpt-5.6-luna,"Please provide the abstract text or let me know what you would like me to do with it—such as summarize, explain, critique, or extract its key contributions.",43,71,32,27,4.69e-05
+01ba8100-f5f9-4ce1-b817-00c1d67df924,reviews,"The following is the full text of a review for the movie ""The Reader"" from IMDb.com:",cont,gpt-6-luna,Please paste the review text and let me know what you’d like me to do with it.,26,83,58,17,2.205e-05
+01ba8100-f5f9-4ce1-b817-00c1d67df924,reviews,"The following is the full text of a review for the movie ""The Reader"" from IMDb.com:",cont,gpt-5.6-luna,Please provide the full review text and let me know what you’d like me to do with it.,26,59,33,18,3.8e-05
+00fed615-b31d-4dbc-9bc7-dd5c4f7c03f3,wiki,"Write the body of a Wikipedia article titled ""Matayos"".",chat,gpt-6-luna,,18,1000,1000,0,0.0002509
+00fed615-b31d-4dbc-9bc7-dd5c4f7c03f3,wiki,"Write the body of a Wikipedia article titled ""Matayos"".",chat,gpt-5.6-luna,"**Matayos** is an administrative area and urban centre in Busia County, western Kenya. It lies near the county headquarters of Busia and forms part of the region bordering Uganda. The name is also used for Matayos Constituency, an electoral constituency represented in the National Assembly of Kenya.
+
+## Administration
+
+Matayos is one of the sub-counties of Busia County. The area is administered through county and national government offices, while local representation is provided through county assembly wards and the Matayos parliamentary constituency.
+
+Matayos Constituency is one of the constituencies in Busia County. It includes urban and rural communities around Matayos and Busia and is divided into several county assembly wards. The constituency elects a member to the National Assembly during Kenya’s general elections.
+
+## Geography and economy
+
+Matayos is situated in the fertile Lake Victoria basin. The area has a tropical climate and supports small-scale agriculture, with households cultivating crops such as maize, beans, cassava and vegetables. Livestock keeping and petty trade are also important sources of income.
+
+Because of its location near Busia town and the Kenya–Uganda border, Matayos benefits from road transport, retail trade and other services. The Busia–Kisumu road is an important transport route for residents and businesses in the area.
+
+## Population
+
+The population of Matayos is ethnically and culturally diverse, reflecting the wider population of Busia County. Communities in the area speak languages including Kiswahili, English and local languages such as Samia and other varieties of Luhya, as well as Teso in some parts of the county. Christianity is the predominant religion.
+
+## Public services
+
+Matayos has primary and secondary schools, health centres, markets and other public facilities serving the surrounding settlements. More specialised services are available in nearby Busia town. Infrastructure development in the area has focused on roads, water supply, education and healthcare.",18,905,516,300,0.0005447999999999999
+0533cfb1-8931-4522-8008-ee8cbaa8c56d,news,"The following is the full text of a news article titled ""Saint-Andre anger at absent stars"" from bbc.com:",cont,gpt-6-luna,"It looks like the article text wasn’t included. What would you like me to do with it—summarize it, analyze it, or answer questions about it?",31,116,76,25,3.0550000000000004e-05
+0533cfb1-8931-4522-8008-ee8cbaa8c56d,news,"The following is the full text of a news article titled ""Saint-Andre anger at absent stars"" from bbc.com:",cont,gpt-5.6-luna,"Please provide the article text and let me know what you’d like me to do with it—for example, summarize it, analyze it, or answer questions about it.",31,91,52,27,5.77e-05
+008d7b47-7bea-403d-a56a-65b72dbbdff5,recipes,"Write a recipe for ""Awesome Stir-Fry Shrimp"".",chat,gpt-6-luna,"# Awesome Stir-Fry Shrimp
+
+**Serves:** 4  
+**Prep time:** 15 minutes  
+**Cook time:** 10 minutes
+
+## Ingredients
+
+- 1 lb (450 g) large shrimp, peeled and deveined
+- 2 tablespoons neutral oil, divided
+- 1 red bell pepper, thinly sliced
+- 1 cup broccoli florets
+- 1 cup snap peas
+- 3 scallions, sliced, whites and greens separated
+- 2 cloves garlic, minced
+- 1 teaspoon freshly grated ginger
+- Cooked rice, for serving
+- Sesame seeds, optional
+
+**For the sauce:**
+- 3 tablespoons soy sauce
+- 1 tablespoon honey or brown sugar
+- 1 tablespoon rice vinegar
+- 1 teaspoon toasted sesame oil
+- 1 teaspoon cornstarch
+- 2 tablespoons water
+- A pinch of red pepper flakes, optional
+
+## Instructions
+
+1. **Mix the sauce.** Whisk the soy sauce, honey, rice vinegar, sesame oil, cornstarch, water, and red pepper flakes in a small bowl.
+2. **Sear the shrimp.** Pat the shrimp dry. Heat 1 tablespoon of neutral oil in a large skillet or wok over high heat. Add the shrimp in a single layer and cook for about 1–2 minutes per side, until opaque and just cooked through. Transfer to a plate.
+3. **Stir-fry the vegetables.** Add the remaining oil to the pan. Add the broccoli and bell pepper; stir-fry for 2 minutes. Add the snap peas, scallion whites, garlic, and ginger, and cook for another 1–2 minutes. Keep the vegetables crisp-tender.
+4. **Bring it together.** Give the sauce another quick stir, then pour it into the pan. Cook, stirring, until it thickens and bubbles, about 1 minute. Return the shrimp to the pan and toss everything together until hot.
+5. **Serve.** Spoon over rice and finish with scallion greens and sesame seeds.
+
+**Tip:** Have everything chopped and the sauce mixed before you start—the stir-fry cooks quickly.",18,517,65,297,0.00013015
+008d7b47-7bea-403d-a56a-65b72dbbdff5,recipes,"Write a recipe for ""Awesome Stir-Fry Shrimp"".",chat,gpt-5.6-luna,"# Awesome Stir-Fry Shrimp
+
+**Serves:** 4  
+**Prep time:** 15 minutes  
+**Cook time:** 10 minutes
+
+## Ingredients
+
+### Stir-fry
+- 1 lb large shrimp, peeled and deveined
+- 2 tbsp vegetable or avocado oil, divided
+- 3 cups mixed vegetables, such as bell peppers, broccoli, snap peas, carrots, or onions
+- 3 cloves garlic, minced
+- 1 tsp fresh ginger, grated
+- 2 green onions, sliced
+- Cooked rice or noodles, for serving
+- Sesame seeds, optional
+
+### Sauce
+- ¼ cup low-sodium soy sauce
+- 2 tbsp honey or brown sugar
+- 1 tbsp rice vinegar
+- 1 tbsp sesame oil
+- 1 tbsp water
+- 1 tsp cornstarch
+- ½ tsp red pepper flakes, optional
+
+## Instructions
+
+1. **Make the sauce:** Whisk together the soy sauce, honey, rice vinegar, sesame oil, water, cornstarch, and red pepper flakes. Set aside.
+2. **Season the shrimp:** Pat the shrimp dry and lightly season with salt and pepper.
+3. **Cook the shrimp:** Heat 1 tablespoon of oil in a large skillet or wok over medium-high heat. Add the shrimp and cook for 1–2 minutes per side, until pink and opaque. Transfer to a plate.
+4. **Cook the vegetables:** Add the remaining oil. Stir-fry the vegetables for 4–5 minutes, until crisp-tender.
+5. **Add aromatics:** Stir in the garlic and ginger and cook for 30 seconds.
+6. **Combine:** Return the shrimp to the pan and pour in the sauce. Toss for 1–2 minutes, until the sauce thickens and coats everything.
+7. **Serve:** Garnish with green onions and sesame seeds. Serve immediately over rice or noodles.
+
+**Tip:** Don’t overcook the shrimp—they’re done as soon as they turn opaque and curl into a loose “C” shape.",18,454,25,279,0.0002742
+01c43bf8-c3a4-44e8-8e4d-a356dd3d57e9,reviews,"The following is the full text of a review for the movie ""Catch Me If You Can"" from IMDb.com:",cont,gpt-6-luna,"I don’t see the review text. Please paste it, and let me know what you’d like me to do with it.",29,90,58,21,2.395e-05
+01c43bf8-c3a4-44e8-8e4d-a356dd3d57e9,reviews,"The following is the full text of a review for the movie ""Catch Me If You Can"" from IMDb.com:",cont,gpt-5.6-luna,Please provide the full review text and let me know what you’d like me to do with it.,29,58,32,18,3.7699999999999995e-05
+008eb9c5-3a4f-4f3f-b989-039ab81f17a8,books,"Write the body of a plot summary for a novel titled ""The Empty Chair"". Do not give it a title.",chat,gpt-6-luna,"When Mara Venn returns to her coastal hometown to settle her late mother’s estate, she finds an empty chair at the head of the family table—and a place set for someone no one will name. Her mother’s journals suggest that, decades earlier, a child vanished during a storm and the family agreed to keep the truth buried. As Mara questions her estranged siblings and the neighbors who watched her grow up, their carefully rehearsed memories begin to unravel.
+
+The search leads her to a sealed room in the old house and to a woman living under another name on the far side of the bay. But uncovering what happened means confronting the choice her mother made to protect the family, and the part Mara herself may have played in keeping the silence. With the town preparing to mark the anniversary of the disappearance, Mara must decide whether the truth can bring the family together—or whether some absences are too deeply woven into the lives left behind.",29,287,94,166,7.32e-05
+008eb9c5-3a4f-4f3f-b989-039ab81f17a8,books,"Write the body of a plot summary for a novel titled ""The Empty Chair"". Do not give it a title.",chat,gpt-5.6-luna,"When Mara Vale returns to her coastal hometown after her mother’s death, she finds one place setting left untouched at the family dinner table: an empty chair reserved for her older brother Daniel, who vanished without a trace eighteen years earlier. The town has long accepted that Daniel ran away, but Mara discovers a series of letters hidden among her mother’s belongings—letters written after his disappearance and addressed to her.
+
+Following their clues, Mara uncovers a secret network of townspeople who helped Daniel expose a powerful land developer responsible for poisoning the harbor and forcing families from their homes. Her mother, terrified that the truth would destroy what remained of the family, concealed Daniel’s final message and allowed everyone to believe he was gone by choice.
+
+As Mara draws closer to the truth, she learns that Daniel may have survived under another name—and that someone in town has spent decades ensuring he is never found. The empty chair becomes a symbol of the family’s grief, guilt, and unfinished promises, forcing Mara to decide whether revealing the past will bring justice or destroy the people she has left.",29,267,48,187,0.0001631
+0533cfb1-8931-4522-8008-ee8cbaa8c56d,news,"Write the body of a BBC news article titled ""Saint-Andre anger at absent stars"". Do not repeat the title.",chat,gpt-6-luna,"Sorry, I can’t provide the full body of that BBC article. If you share the text or a link, I can summarize it.",30,187,153,23,4.825e-05
+0533cfb1-8931-4522-8008-ee8cbaa8c56d,news,"Write the body of a BBC news article titled ""Saint-Andre anger at absent stars"". Do not repeat the title.",chat,gpt-5.6-luna,"France coach Philippe Saint-André has criticised the absence of several leading players from his squad, warning that club commitments are weakening the national team.
+
+Saint-André said the situation had made preparations more difficult as France attempted to build momentum ahead of their upcoming fixtures. A number of established players were unavailable because of injury, while others were being managed by their clubs.
+
+The coach insisted that France could not afford to lower their standards, but admitted that the lack of continuity had been frustrating.
+
+He called for closer co-operation between the national team and the clubs, arguing that French rugby needed a clearer shared plan if it was to compete consistently with the leading nations.
+
+Despite his concerns, Saint-André backed the players selected for the squad and said the absences created an opportunity for younger members of the team to establish themselves.
+
+France will now focus on training with the available group before naming their final match-day squad.",30,518,333,158,0.00031380000000000004
+0131a0e4-e441-4089-9245-72f4783ff81d,poetry,"The following is the full text of a poem titled ""A True Account Of Talking To The Sun On Fire Island"" from poemhunter.com:",cont,gpt-6-luna,"It looks like the poem’s text didn’t come through. What would you like me to do with it—analyze it, summarize it, or discuss a particular passage?",34,153,112,26,3.995e-05
+0131a0e4-e441-4089-9245-72f4783ff81d,poetry,"The following is the full text of a poem titled ""A True Account Of Talking To The Sun On Fire Island"" from poemhunter.com:",cont,gpt-5.6-luna,"Please paste the poem or tell me what you’d like me to do with it—such as summarize, analyze, explain, or discuss its themes.",34,102,66,23,6.46e-05
+01b75a87-4358-4a8a-a07a-5cc0e4fa0c68,poetry,"The following is the full text of a poem titled ""To Live Merrily And To Trust To Good Verses"" from poemhunter.com:",cont,gpt-6-luna,I don’t see the poem text or a question after your introduction. Please paste the poem and let me know what you’d like me to do with it.,34,127,89,28,3.345e-05
+01b75a87-4358-4a8a-a07a-5cc0e4fa0c68,poetry,"The following is the full text of a poem titled ""To Live Merrily And To Trust To Good Verses"" from poemhunter.com:",cont,gpt-5.6-luna,"Please provide the poem’s text and let me know what you’d like me to do with it—such as summarize, analyze, explain, or identify its themes.",34,94,55,25,5.98e-05
+0236f143-874e-449c-8fd8-da6467bdf3af,wiki,"Write the body of a Wikipedia article titled ""Jimmy Webb (stylist)"".",chat,gpt-6-luna,,22,1000,1000,0,0.0002511
+0236f143-874e-449c-8fd8-da6467bdf3af,wiki,"Write the body of a Wikipedia article titled ""Jimmy Webb (stylist)"".",chat,gpt-5.6-luna,"'''Jimmy Webb''' is a hairstylist and salon professional known for his work in fashion, editorial styling and the entertainment industry. He has worked with photographers, designers, models and performers, and has been associated with the development of contemporary hair styling as both a creative and commercial discipline.
+
+Webb's work combines traditional hairdressing techniques with fashion-led styling. His approach has included cutting, shaping and setting hair for photographic shoots, runway presentations, advertising campaigns and public appearances. He has also contributed to professional education, sharing techniques relating to hair structure, styling and salon practice.
+
+As a stylist, Webb has been noted for treating hair as an important element of an overall visual image rather than solely as a matter of personal grooming. His work has consequently appeared in fashion and beauty publications and in material aimed at professional hairdressers.
+
+He is sometimes confused with the American songwriter '''Jimmy Webb''', who wrote songs including “Up, Up and Away” and “Wichita Lineman”. The two are unrelated.",22,723,516,162,0.000436
+040966db-ee1a-400d-a406-0455db429276,news,"The following is the full text of a news article titled ""US retail sales surge in December"" from bbc.com:",cont,gpt-6-luna,"Please paste the article text and let me know what you’d like me to do with it—such as summarize it, explain it, or answer questions about it.",30,85,46,27,2.275e-05
+040966db-ee1a-400d-a406-0455db429276,news,"The following is the full text of a news article titled ""US retail sales surge in December"" from bbc.com:",cont,gpt-5.6-luna,"Please paste the full article text and let me know what you’d like me to do with it—such as summarize, analyze, or extract key facts.",30,71,34,25,4.5600000000000004e-05
+007ebe06-51b2-4d71-aca3-4a54cb5d0e30,abstracts,"Write the abstract for the academic paper titled ""A multilayer surface detector for ultracold neutrons"".",chat,gpt-6-luna,"Ultracold-neutron (UCN) experiments require detectors that combine high capture efficiency with low background and reliable operation. We present the design and performance assessment of a multilayer surface detector that increases the effective neutron-conversion volume while retaining a short escape path for charged reaction products. The detector’s layer structure is chosen to balance neutron capture against the probability that conversion products reach the active readout. We examine how layer thickness and arrangement affect neutron absorption and signal formation, and identify the design trade-offs relevant to UCN detection. The multilayer approach offers a compact, scalable means of improving surface-detector efficiency without relying on a single thick converter layer, which would reduce charged-particle collection. These results provide a basis for optimizing the detector for UCN counting and for adapting its geometry to experiments with different requirements for efficiency, response, and background rejection.",27,920,743,139,0.00023134999999999999
+007ebe06-51b2-4d71-aca3-4a54cb5d0e30,abstracts,"Write the abstract for the academic paper titled ""A multilayer surface detector for ultracold neutrons"".",chat,gpt-5.6-luna,"**Abstract**
+
+We present a multilayer surface detector designed for the efficient detection of ultracold neutrons (UCNs). The detector consists of a stack of thin neutron-converter and signal-generating layers, providing a large effective interaction volume while preserving the shallow geometry required for surface-based UCN detection. In contrast to conventional single-layer detectors, the multilayer architecture increases the probability that an incident neutron is converted without substantially compromising the escape of charged reaction products or the collection of the resulting scintillation signal. The detector concept was evaluated through numerical modeling and experimental characterization using a controlled UCN beam. Detection efficiency, counting-rate linearity, timing response, background rate, and stability were investigated as functions of neutron wavelength and incidence angle. The results demonstrate that the multilayer structure can achieve high intrinsic efficiency over a broad UCN spectrum while maintaining low dark-count rates and a compact, mechanically robust form factor. The detector is therefore well suited to neutron storage experiments, UCN transport studies, and precision measurements requiring large-area, high-efficiency, and low-background neutron detection. The modular design also permits optimization of the number, thickness, and composition of the layers for specific experimental requirements.",27,595,354,186,0.0003597
+00fed615-b31d-4dbc-9bc7-dd5c4f7c03f3,wiki,"The following is the full text of an article titled ""Matayos"" from wikipedia.com:",cont,gpt-6-luna,"Please paste the article text and let me know what you’d like me to do with it—for example, summarize it, fact-check it, or edit it.",24,81,43,25,2.145e-05
+00fed615-b31d-4dbc-9bc7-dd5c4f7c03f3,wiki,"The following is the full text of an article titled ""Matayos"" from wikipedia.com:",cont,gpt-5.6-luna,"Please paste the full text of the “Matayos” article and let me know what you’d like me to do with it—summarize, fact-check, rewrite, translate, or analyze it.",24,81,34,27,5.1e-05
+016b0acf-f5df-4b31-a989-8cc1d02f78d1,books,"Write the body of a plot summary for a novel titled ""Girl, Interrupted"". Do not give it a title.",chat,gpt-6-luna,"At eighteen, Susanna Kaysen is admitted to McLean Hospital after taking an overdose of aspirin. A psychiatrist diagnoses her with borderline personality disorder, and she spends the next eighteen months in the institution’s women’s ward. Through brief, interwoven episodes, she describes the routines and rules of hospital life, her conversations with doctors, and her friendships with other patients, including the charismatic and disruptive Lisa.
+
+As Susanna observes the women around her and questions the meaning of their diagnoses, she also examines her own past and the uncertain boundary between sanity and illness. The memoir follows her gradual movement toward leaving the hospital, while reflecting on how identity, authority, and the language of psychiatry shape the way people understand themselves.",29,307,157,119,7.82e-05
+016b0acf-f5df-4b31-a989-8cc1d02f78d1,books,"Write the body of a plot summary for a novel titled ""Girl, Interrupted"". Do not give it a title.",chat,gpt-5.6-luna,"After a suicide attempt, eighteen-year-old Susanna Kaysen is admitted to a psychiatric hospital, where she is diagnosed with borderline personality disorder. During her two-year stay, she encounters a group of young women whose different illnesses, personalities, and struggles challenge her understanding of sanity and identity. As Susanna observes life inside the institution, she forms complicated friendships—especially with the charismatic and unpredictable Lisa—and confronts her own fears, confusion, and sense of isolation. Through therapy, painful self-reflection, and the gradual realization that recovery is possible, Susanna begins to reclaim control over her life and imagine a future beyond the hospital.",29,205,72,98,0.0001259
+01b75a87-4358-4a8a-a07a-5cc0e4fa0c68,poetry,"Write the body of a poem titled ""To Live Merrily And To Trust To Good Verses"". Do not repeat the title.",chat,gpt-6-luna,"Let morning spill its gold across the floor,  
+And let the kettle sing before the rain;  
+We have no need to ask the day for more  
+Than bread, a friend, and laughter without stain.
+
+A verse can keep a little fire alight  
+When dusk has drawn its blue coat round the hill;  
+It cannot mend the world—but in its light  
+The heart may find it has a window still.
+
+So spend the hour, and do not hoard the sun;  
+Let sorrow have its chair, but not the whole.  
+The song is brief; the singing makes it one  
+Bright, passing room enough for any soul.",32,227,91,104,5.835e-05
+01b75a87-4358-4a8a-a07a-5cc0e4fa0c68,poetry,"Write the body of a poem titled ""To Live Merrily And To Trust To Good Verses"". Do not repeat the title.",chat,gpt-5.6-luna,"Let morning find us laughing at the rain,  
+With pockets full of crumbs for sparrows’ feasts;  
+Let every window loosen its golden chain  
+And call the wandering heart in from the streets.  
+
+We’ll drink the light poured softly in the leaves,  
+And trade our sorrows for a fiddle’s tune;  
+For joy is not the thing a miser saves,  
+But bread broken beneath the common moon.  
+
+Trust, then, the song that trembles as it starts,  
+The honest line, the imperfect rhyme;  
+A verse may mend the weather in our hearts  
+And lend a little mercy back to time.  
+
+So while the world grows solemn, stern, and gray,  
+We’ll set our bright cups brimming on the sill—  
+And make, by singing, one more merry day,  
+Because we can, and because we will.",32,222,40,130,0.00013639999999999998
+05412f27-9315-4dcc-a034-c1d3da87ad4b,reddit,"The following is the full text of a post titled ""What should be done about people who still refuse to recognize the legitimacy of Biden's win and who continue to support dangerous movements like Qanon?"" from reddit.com:",cont,gpt-6-luna,"It looks like the post’s text wasn’t included. Please paste it, and let me know what you’d like me to do with it.",49,95,60,23,2.62e-05
+05412f27-9315-4dcc-a034-c1d3da87ad4b,reddit,"The following is the full text of a post titled ""What should be done about people who still refuse to recognize the legitimacy of Biden's win and who continue to support dangerous movements like Qanon?"" from reddit.com:",cont,gpt-5.6-luna,"Please provide the full text of the Reddit post. Also let me know what you’d like me to do with it—e.g., summarize it, analyze its argument, fact-check it, or assess its tone and safety.",49,81,30,34,5.35e-05
+008eb9c5-3a4f-4f3f-b989-039ab81f17a8,books,"The following is the full text of a plot summary for a novel titled ""The Empty Chair"" from wikipedia.org:",cont,gpt-6-luna,Please provide the plot summary and let me know what you’d like me to do with it.,29,69,44,17,1.87e-05
+008eb9c5-3a4f-4f3f-b989-039ab81f17a8,books,"The following is the full text of a plot summary for a novel titled ""The Empty Chair"" from wikipedia.org:",cont,gpt-5.6-luna,Please provide the plot summary or specify what you’d like me to do with it.,29,49,26,15,3.23e-05
+01ba8100-f5f9-4ce1-b817-00c1d67df924,reviews,"Write the body of an IMDb review for the movie ""The Reader"". Do not give it a title.",chat,gpt-6-luna,"The Reader is a quiet, unsettling drama that lingers less as a love story than as a meditation on shame, responsibility, and the ways people try to live with the past. Its story unfolds across decades, and the shifting perspective gives the film a thoughtful, sometimes uncomfortable complexity.
+
+Kate Winslet gives a powerful performance, while David Kross brings a convincing mix of youthful infatuation and adult unease to the role of Michael. Ralph Fiennes is equally effective in the later chapters, conveying a man who has spent years trying to understand what happened without ever quite resolving it. The measured direction and restrained visuals suit the material, though the film’s emotional distance can make some of its most important moments feel more studied than deeply felt.
+
+It is a compelling film, but not an easy one to embrace. Its moral questions are more interesting than its romance, and its willingness to leave those questions unsettled is both its strength and its frustration.",27,336,142,162,8.535e-05
+01ba8100-f5f9-4ce1-b817-00c1d67df924,reviews,"Write the body of an IMDb review for the movie ""The Reader"". Do not give it a title.",chat,gpt-5.6-luna,"*The Reader* is a deeply moving and morally challenging film that refuses to offer easy answers. Kate Winslet gives a remarkable performance as Hanna, a woman whose hidden illiteracy is intertwined with an even darker secret, while David Kross and Ralph Fiennes effectively portray Michael’s transformation from youthful infatuation to troubled adulthood.
+
+The film’s greatest strength is its willingness to explore complicated questions about guilt, shame, responsibility, and whether understanding someone’s suffering can ever excuse their actions. The relationship at its center is uncomfortable and sometimes difficult to watch, but that discomfort feels intentional. It forces the audience to confront the difference between empathy and forgiveness.
+
+The pacing is deliberate, and the second half is emotionally heavier than the first, but the beautiful cinematography and restrained performances give the story a lasting impact. Winslet’s Oscar-winning performance is deserved, capturing Hanna’s vulnerability without asking the audience to forget the consequences of her choices. A haunting, intelligent film that stays with you long after the credits.",27,272,67,164,0.00016589999999999997
+005837c3-ce2a-47b1-8e3e-eca5944718d4,recipes,"Write a recipe for ""Spicy Italian Sausage And Homemade Crouton Stuffing"".",chat,gpt-6-luna,"# Spicy Italian Sausage and Homemade Crouton Stuffing
+
+Savory, crisp-edged stuffing with spicy Italian sausage, herbs, and crunchy homemade croutons.
+
+**Serves:** 8–10  
+**Prep time:** 25 minutes  
+**Cook time:** 50 minutes
+
+## Ingredients
+
+### Homemade croutons
+- 1 large loaf crusty bread, such as sourdough or French bread (about 1 pound)
+- 3 tablespoons olive oil
+- ½ teaspoon kosher salt
+- ½ teaspoon dried Italian seasoning
+
+### Stuffing
+- 1 pound spicy Italian sausage, casings removed
+- 4 tablespoons unsalted butter
+- 1 large yellow onion, diced
+- 3 celery ribs, diced
+- 2 garlic cloves, minced
+- 1 teaspoon dried sage
+- 1 teaspoon dried thyme
+- ½ teaspoon black pepper
+- 2½ cups low-sodium chicken broth, plus more as needed
+- 2 large eggs, lightly beaten
+- ¼ cup chopped fresh parsley
+- Salt, to taste
+
+## Instructions
+
+1. **Make the croutons.** Heat the oven to **350°F (175°C)**. Cut the bread into ¾-inch cubes and toss with olive oil, salt, and Italian seasoning. Spread on a baking sheet and bake for 20–25 minutes, stirring once, until dry and golden. Transfer to a large bowl.
+
+2. **Cook the sausage.** While the bread bakes, brown the sausage in a large skillet over medium heat, breaking it into small pieces as it cooks. Once browned and cooked through, transfer it to the bowl with the croutons.
+
+3. **Cook the vegetables.** Melt the butter in the same skillet. Add the onion and celery and cook for 7–9 minutes, until softened. Stir in the garlic, sage, thyme, and black pepper; cook for 30 seconds. Add the mixture to the croutons and sausage.
+
+4. **Moisten the stuffing.** Whisk the eggs with 2½ cups broth. Pour over the bread mixture, add the parsley, and toss gently. The bread should be moist but not soggy. Add more broth a little at a time if needed. Taste and add salt if needed.
+
+5. **Bake.** Transfer to a greased 9-by-13-inch baking dish. Cover with foil and bake at **350°F (175°C)** for 25 minutes. Remove the foil and bake another 15–20 minutes, until the top is crisp and the center is hot.
+
+**Make-ahead tip:** Assemble the stuffing up to one day ahead, cover, and refrigerate. Let it sit at room temperature for about 30 minutes before baking; it may need an extra 5–10 minutes in the oven.",24,729,141,388,0.00018345
+005837c3-ce2a-47b1-8e3e-eca5944718d4,recipes,"Write a recipe for ""Spicy Italian Sausage And Homemade Crouton Stuffing"".",chat,gpt-5.6-luna,"# Spicy Italian Sausage and Homemade Crouton Stuffing
+
+**Serves:** 8–10  
+**Prep time:** 25 minutes  
+**Cook time:** 45 minutes  
+**Total time:** About 1 hour 10 minutes
+
+## Ingredients
+
+### For the homemade croutons
+- 1 large loaf crusty Italian or French bread, cut into 1-inch cubes
+- 3 tablespoons olive oil or melted butter
+- 1 teaspoon kosher salt
+- ½ teaspoon black pepper
+- 1 teaspoon dried Italian seasoning
+
+### For the stuffing
+- 1 pound spicy Italian sausage, casings removed
+- 4 tablespoons unsalted butter
+- 1 medium yellow onion, diced
+- 3 celery stalks, diced
+- 3 garlic cloves, minced
+- 1 teaspoon dried sage
+- 1 teaspoon dried thyme
+- ½ teaspoon crushed red pepper flakes, optional
+- 2½–3 cups chicken stock, warmed
+- 2 large eggs, lightly beaten
+- ½ cup chopped fresh parsley
+- ½ cup grated Parmesan cheese
+- Salt and black pepper, to taste
+
+## Instructions
+
+1. **Dry the bread:**  
+   Preheat the oven to **350°F (175°C)**. Spread the bread cubes on a large baking sheet. Drizzle with olive oil or melted butter, then sprinkle with salt, pepper, and Italian seasoning. Toss well.
+
+2. **Toast the croutons:**  
+   Bake for **15–20 minutes**, stirring once or twice, until crisp and lightly golden. Remove from the oven and set aside. Increase the oven temperature to **375°F (190°C)**.
+
+3. **Cook the sausage:**  
+   Heat a large skillet over medium-high heat. Add the sausage and cook, breaking it into small pieces, until browned and fully cooked, about **7–9 minutes**. Transfer to a plate, leaving any rendered fat in the skillet.
+
+4. **Sauté the vegetables:**  
+   Add the butter to the skillet. Stir in the onion and celery and cook for **5–7 minutes**, until softened. Add the garlic, sage, thyme, and red pepper flakes. Cook for 1 minute more.
+
+5. **Combine the stuffing:**  
+   Place the toasted bread cubes and cooked sausage in a large bowl. Add the sautéed vegetables and parsley. Pour in **2½ cups of warm chicken stock** and toss gently. Let the mixture cool for a few minutes, then stir in the beaten eggs and Parmesan. Add more stock, a little at a time, until the bread is moist but not soggy. Taste and adjust the seasoning.
+
+6. **Bake:**  
+   Grease a 9-by-13-inch baking dish and transfer the stuffing into it. Cover with foil and bake for **25 minutes**. Remove the foil and bake for another **15–20 minutes**, until the top is golden and crisp.
+
+7. **Rest and serve:**  
+   Let the stuffing rest for **10 minutes** before serving. Garnish with additional parsley if desired.
+
+### Tips
+- For extra heat, use hot Italian sausage and add more crushed red pepper flakes.
+- The bread cubes can be toasted a day ahead and stored in an airtight container.
+- For a richer stuffing, replace up to ½ cup of the chicken stock with turkey stock or heavy cream.",24,766,69,476,0.00046199999999999995
