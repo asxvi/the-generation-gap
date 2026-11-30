@@ -58,12 +58,12 @@ def score(vectorizer, clf, xte, yte, groups) -> dict:
             **bootstrap(yte, pred, prob, groups)}
 
 
-def sweep(train, test, name, clf):
+def sweep(train, test, name, clf, stop_words=None):
     """ generator sweep for one detector, one fit per train generator. Returns one row per (train_gen, test_gen) """
     scores = []
     for g1 in ingest.GENERATORS:
         xtr, ytr, _ = human_vs(train, g1)
-        vectorizer = TfidfVectorizer()
+        vectorizer = TfidfVectorizer(stop_words=stop_words)
         clf.fit(vectorizer.fit_transform(xtr), ytr)
         for g2 in ingest.GENERATORS:
             scores.append({"detector": name, "train_gen": g1, "test_gen": g2,
