@@ -4,6 +4,7 @@ __pycache__
 
 # raw data
 data/*
+!data/generated/
 train_none.csv
 *.db
 *.wal
@@ -11,3 +12,6 @@ train_none.csv
 # report and intermediate stuff
 report-*.md
 docs/report
+
+# secrets
+.env
