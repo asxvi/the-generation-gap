@@ -58,16 +58,18 @@ def score(vectorizer, clf, xte, yte, groups) -> dict:
             **bootstrap(yte, pred, prob, groups)}
 
 
-def sweep(train, test, name, clf, stop_words=None):
-    """ generator sweep for one detector, one fit per train generator. Returns one row per (train_gen, test_gen) """
+def sweep(train, test, name, clf, stop_words=None, by=None):
+    """ generator sweep for one detector, one fit per train generator. Returns one row per (train_gen, test_gen),
+        or per (train_gen, test_gen, value of by) when by names a test column """
     scores = []
     for g1 in ingest.GENERATORS:
         xtr, ytr, _ = human_vs(train, g1)
         vectorizer = TfidfVectorizer(stop_words=stop_words)
         clf.fit(vectorizer.fit_transform(xtr), ytr)
         for g2 in ingest.GENERATORS:
-            scores.append({"detector": name, "train_gen": g1, "test_gen": g2,
-                           **score(vectorizer, clf, *human_vs(test, g2))})
+            for key, part in (test.groupby(by) if by else [(None, test)]):
+                row = {"detector": name, "train_gen": g1, "test_gen": g2, **({by: key} if by else {})}
+                scores.append({**row, **score(vectorizer, clf, *human_vs(part, g2))})
     return pd.DataFrame(scores)
             
             
@@ -120,6 +122,14 @@ def transfer_type(train_gen, test_gen):
     if train_gen not in CHAT and test_gen not in CHAT:
         return "within completion"
     return "across paradigm"
+
+
+def run_domains(df:pd.DataFrame, name, clf):
+    """ generator sweep trained on every domain, scored on each test domain separately """
+    train, test = build_data_split(df)
+    out = sweep(train, test, name, clf, by="domain")
+    out["transfer"] = [transfer_type(a, b) for a, b in zip(out["train_gen"], out["test_gen"])]
+    return out
 
 
 def run_learning_curve(df:pd.DataFrame, name, clf, fracs=(0.1, 0.25, 0.5, 1.0), seed=0):
