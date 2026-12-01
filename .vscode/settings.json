@@ -1,7 +1,6 @@
 {
-  "latex-workshop.latex.outDir": "%DIR%/..",
   "latex-workshop.latex.tools": [
-    { "name": "tectonic", "command": "tectonic", "args": ["--synctex", "--keep-logs", "--outdir", "%OUTDIR%", "%DOC%.tex"] }
+    { "name": "tectonic", "command": "tectonic", "args": ["--synctex", "--keep-logs", "%DOC%.tex"] }
   ],
   "latex-workshop.latex.recipes": [
     { "name": "tectonic", "tools": ["tectonic"] }

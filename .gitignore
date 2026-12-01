@@ -11,7 +11,10 @@ train_none.csv
 
 # report and intermediate stuff
 report-*.md
-report/
+report/figures/
+report/*.pdf
+report/*.log
+report/*.synctex.gz
 
 # secrets
 .env

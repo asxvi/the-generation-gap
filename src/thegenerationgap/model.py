@@ -1,5 +1,7 @@
 from thegenerationgap import ingest
 
+import time
+
 import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -92,6 +94,7 @@ def sweep(train, test, name, clf, stop_words=None, by=None, token_pattern=WORDS)
 
 	scores = []
 	for g1 in ingest.generators(train):
+		print(time.strftime("%H:%M:%S"), name, "train", g1, by or "", flush=True)   # heartbeat, a full run takes a while
 		xtr, ytr, _ = human_vs(train, g1)
 		vectorizer = TfidfVectorizer(stop_words=stop_words, token_pattern=token_pattern)
 		clf.fit(vectorizer.fit_transform(xtr), ytr)
