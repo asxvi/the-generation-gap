@@ -1,0 +1,323 @@
+\documentclass[sigconf]{acmart}
+\graphicspath{{figures/}}   % written by uv run thegenerationgap
+
+%% Course report, not an ACM publication, so strip the rights block, ACM reference format, and conference header
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+%% Red placeholder for numbers and claims that wait on results
+\newcommand{\tbd}[1]{\textcolor{red}{#1}}
+
+\begin{document}
+
+\title{The Generation Gap}
+\subtitle{A Comparative Study of Classifier Robustness Over Time}
+
+\author{Alex Stanson}
+\affiliation{%
+  \institution{University of Illinois Chicago}
+  \city{Chicago}
+  \state{IL}
+  \country{USA}
+}
+\email{astan27@uic.edu}
+
+\begin{abstract}
+\itshape
+Detectors for AI generated text are usually trained and evaluated on a single snapshot of
+language models, while new generators are released every year. This study asks whether a
+detector trained on one generator still works on generators released before and after it.
+Using the RAID benchmark \cite{dugan2024raid}, we pair human written text with GPT-2, GPT-3,
+ChatGPT, and GPT-4 generations for the same prompts, and extend it with gpt-4o, gpt-5, and
+gpt-6.1-terra generations collected through the OpenAI API. We train Naive Bayes, logistic
+regression, and a multilayer perceptron on TF-IDF features from one generator and test each
+on all seven, giving a train by test generator grid. Accuracy on the training generator
+ranges from 63\% to 95\%, while unseen generators fall as low as 42\%. Transfer depends on the
+kind of generator rather than its release year. Detectors trained on chat models keep an
+AUROC of 0.84 on other chat models, including those released three years later, but fall to
+chance (0.51) between completion and chat models, and forward and backward transfer are
+nearly equal. Single snapshot evaluations therefore overstate robustness whenever the
+generation paradigm shifts.
+\end{abstract}
+
+% \ccsdesc[500]{Computing methodologies~Natural language processing}
+% \ccsdesc[300]{Computing methodologies~Supervised learning by classification}
+
+% \keywords{AI generated text detection, distribution shift, text classification, TF-IDF,
+%   Naive Bayes, logistic regression, multilayer perceptron, RAID}
+
+\maketitle
+\pagestyle{plain}   % after maketitle, acmart resets the page style at begin document
+
+%% Intermediate report, 3 to 5 pages, aiming for about 3 (about 1,900 words, 1 table, 1 figure).
+%% Required: introduction and problem description, data, what is done so far, what remains
+
+\section{Introduction}
+\label{sec:intro}
+As generative AI models improve, the share of AI generated text in education, journalism,
+and online forums has grown quickly. Using AI to help with writing is not wrong in itself,
+but that text is often presented without any disclosure, and in many settings the reader
+needs to know where it came from. A teacher grading an essay, an editor checking a source,
+and a moderator filtering spam all depend on knowing whether a person wrote what they are
+reading. Because of this, automatic detection of AI generated text has become an active
+research area and a commercial product.
+
+However, a gap exists between detectors and the language models that produce the text,
+which we call generators. New generators are released every year, while a detector is
+usually trained and evaluated on text from whichever generators were available when it was
+built. A detector can therefore be out of date as soon as it is deployed, and it is unclear
+how well it handles text from a generator it has never seen.
+
+In this paper, we measure how well AI text detectors transfer across generator eras. Using
+text from GPT-2 (2019), GPT-3 (2020), ChatGPT (2022), GPT-4 (2023), and a current OpenAI
+\tbd{model}, we train three classifiers (Naive Bayes, logistic regression, and a multilayer
+perceptron) on one era and test each one on every era. Our contributions are:
+\begin{itemize}
+  \item a train era by test era accuracy grid for each classifier, built from RAID
+        \cite{dugan2024raid} with prompts held fixed across eras,
+  \item a comparison of forward transfer (old to new) and backward transfer (new to old),
+  \item a comparison of which classifier holds up best on unseen eras
+  \item an analysis of the words that give away each era.
+\end{itemize}
+We find that \tbd{1 sentence RESULTS summary}.
+
+\section{Related Work}
+\label{sec:related}
+Detecting machine generated text has been approached in several ways. Statistical methods
+score text with a language model, for example GLTR, which highlights how often each token
+falls among the top predictions of the model \cite{gehrmann2019gltr}, and DetectGPT, which
+tests whether a passage sits near a local maximum of model log probability
+\cite{mitchell2023detectgpt}. Watermarking instead changes generation so that the output
+carries a hidden statistical signal \cite{kirchenbauer2023watermark}, but it only works when
+the generator cooperates. Supervised classifiers, from TF-IDF with linear models to fine
+tuned transformers, learn the distinction directly from labeled examples
+\cite{allam2025textclassification}. Humans are not a reliable fallback, since annotators
+often fail to spot where human text turns into generated text \cite{dugan2023realorfake}.
+RAID \cite{dugan2024raid} evaluated 12 detectors on over 6 million generations and found
+that they are easily fooled by unseen generators, different decoding strategies, and
+adversarial attacks. This study builds on RAID but isolates a single factor, the generator
+era, by holding prompts fixed and measuring how simple classifiers transfer from one
+generation of models to another.
+
+%% about 500 words, 1 table (era, model, release year, document count)
+%% RAID, paired human text with the same prompts across models
+%% filtering: sampling decoding without repetition penalty, duplicates dropped,
+%% every text cut to exactly 100 words, source_ids present in all five models
+%% split grouped by source_id, why a row split leaks topics
+\section{Data}
+\label{sec:data}
+We build on RAID \cite{dugan2024raid}, a benchmark in which human written documents from
+eight domains (paper abstracts, book summaries, news, poetry, recipes, Reddit posts, movie
+reviews, and Wikipedia) are paired with machine generations produced from the same prompt.
+Because every generator answers the same prompt, differences between eras come from the
+generator rather than the topic. We use the RAID training split without adversarial attacks,
+since robustness to attacks is outside the scope of this study.
+
+From RAID we keep human text and four OpenAI models, GPT-2, GPT-3, ChatGPT, and GPT-4, and
+treat each model as one era 
+% (Table~\ref{tab:eras}). 
+RAID generates each prompt under several
+decoding settings. We keep only random sampling without a repetition penalty, which leaves
+one generation per prompt per model. Greedy decoding was also the main source of repeated
+text, and after filtering we drop every text that still appears more than once.
+
+Early experiments showed that word count alone separated human from generated text, so
+length would act as a shortcut rather than a real signal. We therefore drop documents
+shorter than 100 words and cut the rest to their first 100 words. Finally, we keep only
+prompts that survive filtering for all five sources, so every era is paired with the same
+human documents. This leaves 7,533 prompts and 37,665 documents, evenly balanced across
+sources.
+
+We split the data 80/20 by prompt (\texttt{source\_id}) rather than by row. A row split
+would place the human text and the generations for one prompt on both sides, letting a
+classifier match topics instead of learning what generated text looks like.
+
+To extend the study past the release of RAID in 2024, we will prompt
+\tbd{newer OpenAI models} with the same RAID prompts for about \tbd{7,000+}
+prompts and apply the same 100 word cut. These generations form a new era that no
+detector trained on RAID has seen.
+
+\begin{table}
+  \caption{Eras used in this study, after filtering.}
+  \label{tab:eras}
+  \begin{tabular}{llrr}
+    \toprule
+    Era & Model & Release & Documents \\
+    \midrule
+    Human   & human text & n/a  & 7,533 \\
+    Early    & GPT-2      & 2019 & 7,533 \\
+    Early   & GPT-3      & 2020 & 7,533 \\
+    Middle   & ChatGPT    & 2022 & 7,533 \\
+    Middle  & GPT-4      & 2023 & 7,533 \\
+    Current & \tbd{GPT-5.5}  & \tbd{2025} & \tbd{around 7000+} \\
+    Current & \tbd{GPT-6}  & \tbd{2026} & \tbd{around 7000+} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%% about 700 words
+\section{Progress So Far}
+\label{sec:progress}
+This section describes the features, classifiers, and evaluation protocol implemented so
+far, and reports early results for Naive Bayes and logistic regression.
+
+
+%% TF-IDF formula, Naive Bayes and logistic regression in a few lines each
+%% \cite{allam2025textclassification}
+%% protocol: train on human vs one era, test on human vs every era, accuracy
+\subsection{Methods}
+\label{sec:methods}
+Each document is represented by TF-IDF features. For a term $t$ in document $d$,
+\begin{equation}
+  \text{tfidf}(t,d) = \text{tf}(t,d) \cdot \left( \ln\frac{1+n}{1+\text{df}(t)} + 1 \right),
+\end{equation}
+where $\text{tf}(t,d)$ is the count of $t$ in $d$, $n$ is the number of training documents,
+and $\text{df}(t)$ is the number of training documents that contain $t$. Each document
+vector is then scaled to unit length. Words that appear in nearly every document, such as
+``the'', receive a low weight, while words distinctive to a document receive a high one.
+Tokens are lowercased single words. The vocabulary and document frequencies are fit on the
+training split only, so no information from the test split enters the features.
+
+Multinomial Naive Bayes assumes words are independent given the class and predicts
+\begin{equation}
+  \hat{y} = \arg\max_{y} \Big( \log P(y) + \sum_{t} x_t \log P(t \mid y) \Big),
+\end{equation}
+where $x_t$ is the TF-IDF weight of term $t$, and
+$P(t \mid y) = \frac{N_{yt} + \alpha}{N_y + \alpha |V|}$ is estimated from the summed
+weight $N_{yt}$ of $t$ in class $y$, with Laplace smoothing $\alpha = 1$ over the
+vocabulary $V$.
+
+Logistic regression models the probability that a document is AI generated as
+$p = \sigma(\mathbf{w}^\top \mathbf{x} + b)$, where $\sigma(z) = 1/(1+e^{-z})$, and learns
+$\mathbf{w}$ and $b$ by minimizing L2 regularized cross entropy,
+\begin{equation}
+  \frac{1}{2}\lVert \mathbf{w} \rVert^2
+  - C \sum_{i} \big[ y_i \log p_i + (1-y_i) \log (1-p_i) \big],
+\end{equation}
+with $C = 1$. Both classifiers use the scikit-learn defaults, and tuning is left for the
+final report.
+
+A detector is trained on human text and one era from the training split, then tested on
+human text and each era from the test split, including its own. This yields a
+$4 \times 4$ grid of train era by test era for each classifier, or 16 runs each. Each test
+set contains the human text and the generations for the same prompts, so the classes are
+exactly balanced. We therefore report accuracy, where 50\% is chance.
+
+%% 4x4 grid for NB and LR, as a table or heatmap figure
+%% in era accuracy, forward vs backward transfer, first observations
+\subsection{Preliminary Results}
+\label{sec:results}
+Figure~\ref{fig:grid} shows the accuracy grid for both classifiers, and four patterns stand
+out.
+
+First, in era accuracy rises with the generator. Logistic regression detects GPT-2 with
+76.6\% accuracy and GPT-3 with 81.2\%, but reaches 92.5\% on ChatGPT and 91.8\% on GPT-4.
+Naive Bayes follows the same trend, from 67.8\% on GPT-2 to 89.2\% on ChatGPT. Newer
+generators are therefore not harder to detect once the detector has seen them. One likely
+reason is that the chat models favor a distinctive vocabulary, while sampled GPT-2 and GPT-3
+text is closer to human text in its word choice.
+
+Second, the grid splits into two blocks, GPT-2 with GPT-3 and ChatGPT with GPT-4. Within the
+newer block, detectors transfer with little loss. Logistic regression trained on ChatGPT
+scores 87.8\% on GPT-4, and 89.9\% in the other direction. Across blocks, accuracy falls to
+between 51.6\% and 62.3\% for logistic regression and between 50.6\% and 67.2\% for Naive
+Bayes, close to chance. A detector trained on GPT-4 classifies GPT-2 text at 52.2\%
+(logistic regression) and 50.6\% (Naive Bayes). Transfer inside the older block is also weak
+(56.1\% to 64.6\%), so GPT-2 and GPT-3 share far less signal than the two chat models do. The
+block boundary lines up with the move from completion models to chat models rather than
+with release year, which suggests that changes in how generators are built matter more than
+elapsed time.
+
+Third, transfer is only slightly asymmetric. Averaged over the off diagonal cells, training
+on an older era and testing on a newer one gives 63.7\% for logistic regression and 62.5\%
+for Naive Bayes, compared with 61.0\% and 60.2\% in the backward direction. With about 1,500
+test documents per class, a gap of this size is close to the noise of a single split.
+
+Fourth, logistic regression beats Naive Bayes on every diagonal cell, by 3 to 9 points, but
+the two average 62.3\% and 61.3\% off the diagonal. The stronger in era classifier is
+therefore not the more robust one across eras. 
+\begin{figure*}
+  \centering
+  % \includegraphics[width=\textwidth]{era_grid.pdf}
+  \caption{Accuracy when training on one era (rows) and testing on each era (columns).
+    The diagonal is in era accuracy, and 0.5 is chance.}
+  \Description{Two 4 by 4 heatmaps, Naive Bayes on the left and logistic regression on
+    the right, with GPT-2, GPT-3, ChatGPT, and GPT-4 on both axes. Both show a dark block
+    for ChatGPT and GPT-4, values near 0.9, and light cells near 0.5 to 0.6 wherever a
+    chat model is paired with GPT-2 or GPT-3.}
+  \label{fig:grid}
+\end{figure*}
+`
+%% generate the current era with the OpenAI API, MLP classifier, hyperparameter tuning,
+%% per domain breakdown, feature importance, error analysis, final report and presentation
+\section{Remaining Work}
+\label{sec:remaining}
+The preliminary grid shows that release year is not the variable that matters. The sharpest
+drop separates completion models from chat models, and within the chat models transfer is
+strong. In the OpenAI timeline these two factors move together, so the final report is
+reorganized around three research questions that pull them apart.
+
+\subsection{Refined Research Questions}
+\begin{itemize}
+  \item \textbf{RQ1, paradigm.} Is the failure across blocks caused by chat tuning in
+        general, or by something specific to the OpenAI models?
+  \item \textbf{RQ2, time.} Holding the paradigm fixed, do detectors trained on older chat
+        models (ChatGPT, GPT-4) still work on current ones?
+  \item \textbf{RQ3, mechanism.} What signal do the detectors learn, and can richer
+        features, more model capacity, or training on several generators make it transfer?
+\end{itemize}
+
+\subsection{Data Extensions}
+RAID also contains three open model families in both completion and chat form (Mistral 7B,
+MPT 30B, and Cohere Command), each with 13,371 generations under our decoding filter, plus a
+chat version of LLaMA 2 70B \cite{dugan2024raid}. Comparing each completion model with its
+own chat version holds the base model fixed, which directly tests RQ1. RAID changes the
+prompt template together with the chat version, so tuning and template cannot be fully
+separated, and we will state this as a limitation. For RQ2, we will generate text from
+\tbd{current OpenAI chat models} using the RAID chat template, the same titles, and the same
+filtering, and record the exact model version, date, and settings, since API models are
+retired over time (the GPT-3 model used by RAID is no longer available).
+
+\subsection{Methodology Changes}
+\begin{itemize}
+  \item \textbf{Metrics.} Accuracy hides the type of failure. A quick check shows that
+        logistic regression trained on GPT-4 recognizes 93\% of human text but only 12\%
+        of GPT-2 text, with an AUROC of 0.56. Every cell will report AUROC and recall per
+        class, which shows whether the signal is lost or only the decision threshold has
+        shifted, and whether a detector misses AI text or falsely flags people.
+  \item \textbf{Variance.} The single 80/20 split is replaced by five fold cross validation
+        grouped by prompt, reporting the mean and standard deviation of each cell.
+  \item \textbf{Tuning.} Regularization strength, smoothing, n-gram range, and sublinear term
+        frequency will be tuned inside the training folds only.
+  \item \textbf{Features and classifiers.} Word unigrams will be compared with word bigrams
+        and character n-grams, which capture punctuation and formatting, and a multilayer
+        perceptron will be added on the same features.
+\end{itemize}
+
+\subsection{Planned Experiments}
+\begin{itemize}
+  \item \textbf{E1.} The full cross generator grid over all RAID generators and the current
+        era, for each classifier.
+  \item \textbf{E2.} Transfer between completion and chat versions of the same base model
+        (RQ1).
+  \item \textbf{E3.} Transfer along the chat timeline, ChatGPT and GPT-4 to the current era,
+        alongside chat models from other vendors of the same period (RQ2).
+  \item \textbf{E4.} Training on several generators, for example all completion models
+        tested on chat models, leaving one generator out, and all of RAID tested on the
+        current era. This matches how real detectors are built (RQ3).
+  \item \textbf{E5.} The most informative features per generator from logistic regression
+        weights and Naive Bayes log ratios, and whether overlap in top features between two
+        generators predicts how well a detector transfers between them (RQ3).
+  \item \textbf{E6.} Accuracy per domain and a small set of misclassified examples.
+\end{itemize}
+
+\subsection{Timeline}
+Open model pairs, grouped cross validation, and the new metrics by November 8. The current
+era and the full grid by the presentation in mid November. Feature variants, the multilayer
+perceptron, and experiments E4 and E5 by November 24. The final report by December 1.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}
