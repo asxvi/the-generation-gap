@@ -17,6 +17,7 @@ report/*
 !report/references.bib
 !report/report.pdf
 !report/figures/
+*.tex
 
 # secrets
 .env
