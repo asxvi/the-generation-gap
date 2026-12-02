@@ -8,6 +8,7 @@ data/*
 train_none.csv
 *.db
 *.wal
+docs/old
 
 # report: track the final source, bib, pdf, and figures only
 report-*.md
