@@ -4,7 +4,7 @@ Do AI text detectors trained on one generator work on others? This study trains 
 
 Transfer follows the generation paradigm (completion or chat) more than release year or vendor. The gap is largest for simple detectors and scarce training data. RoBERTa with enough data bridges most of it, except for GPT-2.
 
-- [Final report](./docs/CS412-alex-stanson-final.pdf)
+- [Final report](./docs/final.pdf)
 - [RAID data source](https://github.com/liamdugan/raid)
 
 ## Getting Started
