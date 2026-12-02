@@ -73,7 +73,11 @@ def score(vectorizer, clf, xte, yte, groups) -> dict:
 	"""
 	metrics for one fitted detector on one test set, plus bootstrap intervals.
 	wrong keeps the AI probability of misclassified rows for misclassified
-	"""
+	
+ 	AUROC = performance metric for discrimination. 
+  	 Tells us how well bin classifier can distinguish betwen 2 classes. The probability that the detector scores a random generated document above a random human one. 
+  	 	- https://glassboxmedicine.com/2019/02/23/measuring-performance-auc-auroc/
+ """
 	Xte = vectorizer.transform(xte)   # reuse vocabulary from train
 	pred, prob = clf.predict(Xte), clf.predict_proba(Xte)[:, 1]
 
@@ -85,10 +89,11 @@ def score(vectorizer, clf, xte, yte, groups) -> dict:
 			**bootstrap(yte, pred, prob, groups)}
 
 
-def sweep(train, test, name, clf, stop_words=None, by=None, token_pattern=WORDS):
+def sweep(train, test, name, clf, by=None, **tfidf):
 	"""
 	the core experiment, every run_ function calls it. fits one detector per train generator,
-	then scores it on every test generator. by="domain" also splits each test set by that column
+	then scores it on every test generator. by="domain" also splits each test set by that column.
+	tfidf goes to TfidfVectorizer, e.g. token_pattern (run_extension) or ngram_range (run_features)
 	"""
 	groups = test.groupby(by) if by else [(None, test)]
 
@@ -96,7 +101,7 @@ def sweep(train, test, name, clf, stop_words=None, by=None, token_pattern=WORDS)
 	for g1 in ingest.generators(train):
 		print(time.strftime("%H:%M:%S"), name, "train", g1, by or "", flush=True)   # heartbeat, a full run takes a while
 		xtr, ytr, _ = human_vs(train, g1)
-		vectorizer = TfidfVectorizer(stop_words=stop_words, token_pattern=token_pattern)
+		vectorizer = TfidfVectorizer(**tfidf)
 		clf.fit(vectorizer.fit_transform(xtr), ytr)
 
 		for g2 in ingest.generators(test):
@@ -109,7 +114,18 @@ def sweep(train, test, name, clf, stop_words=None, by=None, token_pattern=WORDS)
 
 	return pd.DataFrame(scores)
 
+"""
+NB: alhpa = additive smoothing/laplace smoothing - handles the problem of zero occurences/probabililty.
+ - https://scikit-learn.org/stable/auto_examples/neural_networks/plot_mlp_alpha.html#sphx-glr-auto-examples-neural-networks-plot-mlp-alpha-py
+ - https://en.wikipedia.org/wiki/Additive_smoothing
+ 
+LR: C = inverse of regularization strength - inverse L2 strength. Larger = less regulaization and larger weights.
+ - https://stackoverflow.com/questions/22851316/what-is-the-inverse-of-regularization-strength-in-logistic-regression-how-shoul
+ - https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html#sklearn.linear_model.LogisticRegression.predict 
 
+MLP: hidden_layer_size = number of hidden neurons in ith hidden layer - model capacity
+ - https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html
+"""
 GRIDS = {"nb": {"alpha": [0.01, 0.03, 0.1, 0.3, 1.0]},
 		 "lr": {"C": [1, 3, 10, 30, 100]},
 		 "mlp": {"hidden_layer_sizes": [(50,), (100,), (200,)]}}
@@ -155,7 +171,7 @@ def run_sweep(df:pd.DataFrame):
 	return pd.concat([sweep(train, test, name, clf) for name, clf in DETECTORS.items()])
 
 
-CHAT = {"chatgpt", "gpt4", "gpt4o", "gpt5", "gpt6"}
+CHAT = {"chatgpt", "gpt4", "gpt4o", "gpt5", "gpt6", "mistral-chat", "mpt-chat", "cohere-chat", "llama-chat"}
 
 def transfer_type(train_gen, test_gen):
 	""" label one grid cell by the kind of transfer it measures """
@@ -181,15 +197,60 @@ def run_extension(df:pd.DataFrame, ext:pd.DataFrame, token_pattern=WORDS):
 	every detector on the 7 generator set (ingest.load(generated=True)).
 	reuses the train and test source_ids of the main split, since generate.py sampled the prompts from it
 	"""
-	train_ids = set(build_data_split(df)[0]["source_id"])
-	in_train = ext["source_id"].isin(train_ids)
-	train, test = ext[in_train], ext[~in_train]
+	train, test = extension_split(df, ext)
 
 	results = []
 	for name, clf in DETECTORS.items():
 		results.append(sweep(train, test, name, clone(clf), token_pattern=token_pattern))
 
 	return pd.concat(results)
+
+
+def extension_split(df:pd.DataFrame, ext:pd.DataFrame):
+	""" split ext by the train source_ids of the main split, used by run_extension and run_features """
+	train_ids = set(build_data_split(df)[0]["source_id"])
+	in_train = ext["source_id"].isin(train_ids)
+	return ext[in_train], ext[~in_train]
+
+
+# bag of words baseline vs features that keep word order or spelling, all on the tuned LR
+FEATURES = {"words": {},
+			"word 1-2 grams": {"ngram_range": (1, 2)},
+			"char 3-5 grams": {"analyzer": "char_wb", "ngram_range": (3, 5)}}   # char_wb stays inside word boundaries
+
+def run_features(df:pd.DataFrame, ext:pd.DataFrame):
+	"""
+	LR on the 7 generator set once per FEATURES entry. checks whether the transfer gap
+	of run_extension comes from bag of words being too weak
+	"""
+	train, test = extension_split(df, ext)
+
+	results = []
+	for feature, tfidf in FEATURES.items():
+		res = sweep(train, test, "lr", clone(DETECTORS["lr"]), **tfidf)
+		res["features"] = feature
+		results.append(res)
+
+	out = pd.concat(results)
+	out["transfer"] = [transfer_type(a, b) for a, b in zip(out["train_gen"], out["test_gen"])]
+	return out
+
+
+def vendor(gen):
+	""" openai for every gpt, else the RAID name before -chat, e.g. mistral-chat -> mistral """
+	return "openai" if gen in ingest.RAID_GPT else gen.split("-")[0]
+
+def run_vendors(df:pd.DataFrame, vendors:pd.DataFrame):
+	"""
+	LR on the 11 RAID generators (ingest.load(vendors=True)), split like run_extension.
+	checks whether the completion vs chat gap holds inside and across vendors
+	"""
+	train, test = extension_split(df, vendors)
+
+	out = sweep(train, test, "lr", clone(DETECTORS["lr"]))
+	out["transfer"] = [transfer_type(a, b) for a, b in zip(out["train_gen"], out["test_gen"])]
+	out["same_vendor"] = [vendor(a) == vendor(b) for a, b in zip(out["train_gen"], out["test_gen"])]
+	return out
 
 
 def run_learning_curve(df:pd.DataFrame, name, clf, fracs=(0.1, 0.25, 0.5, 1.0), seed=0):
