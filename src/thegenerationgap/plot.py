@@ -74,7 +74,8 @@ def plot_domains(res, path="report/figures/domain_grid.pdf"):
 	grid = res.groupby(["domain", "transfer"])["auroc"].mean().unstack()[cols]
 
 	fig, ax = plt.subplots(figsize=(4.4, 3.4), constrained_layout=True)
-	im = ax.imshow(grid, cmap="Blues", vmin=0.5, vmax=1.0, aspect="auto")
+	norm = TwoSlopeNorm(vcenter=0.5, vmin=0.3, vmax=1.0)   # same red below chance scale as plot_grids
+	im = ax.imshow(grid, cmap="RdBu", norm=norm, aspect="auto")
 	ax.set(xticks=range(len(cols)), xticklabels=[c.replace(" ", "\n") for c in cols],
 		   yticks=range(len(grid)), yticklabels=grid.index, xlabel="Transfer type", ylabel="Test domain")
 	ax.tick_params(axis="x", labelsize=7)
@@ -82,9 +83,9 @@ def plot_domains(res, path="report/figures/domain_grid.pdf"):
 	for i in range(grid.shape[0]):
 		for j in range(grid.shape[1]):
 			v = grid.iat[i, j]
-			ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=8, color="white" if v > 0.8 else "black")
+			ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=8, color="white" if abs(norm(v) - 0.5) > 0.3 else "black")
 
-	fig.colorbar(im, ax=ax, label="AUROC", shrink=0.8)
+	fig.colorbar(im, ax=ax, label="AUROC", shrink=0.8, ticks=[0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
 	fig.savefig(path)
 
 

@@ -24,7 +24,8 @@ def main() -> None:
     # plot misclassified stats?
     
 	# experiement: words each detector relies on
-	w = features.weights(model.build_data_split(df)[0])
+	train = model.build_data_split(df)[0]
+	w = features.weights(train[train["domain"] != "recipes"])   # recipe layout words would top every generator
 	features.top_words(w).to_csv("report/figures/top_words.csv", index=False)
 	features.overlap(w).to_csv("report/figures/word_overlap.csv")
 
@@ -44,6 +45,7 @@ def main() -> None:
 	ext.drop(columns="wrong").to_csv("report/figures/extension.csv", index=False)
 	plot.plot_grids(with_md, "auroc", path="report/figures/extension_auroc_grid.pdf")
 	plot.plot_grids(no_md[no_md["detector"] == "lr"], "auroc", path="report/figures/extension_lr_auroc_grid.pdf")
+	features.overlap(features.weights(model.extension_split(df, stripped)[0])).to_csv("report/figures/word_overlap_extension.csv")
 
 	# is the gap just bag of words? LR with word bigrams and char ngrams on the same 7 generators
 	feats = model.run_features(df, stripped)
