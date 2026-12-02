@@ -9,12 +9,13 @@ train_none.csv
 *.db
 *.wal
 
-# report and intermediate stuff
+# report: track the final source, bib, pdf, and figures only
 report-*.md
-report/figures/
-report/*.pdf
-report/*.log
-report/*.synctex.gz
+report/*
+!report/report.tex
+!report/references.bib
+!report/report.pdf
+!report/figures/
 
 # secrets
 .env
